@@ -1,0 +1,351 @@
+﻿text,intent,split
+Apakah toko ini menerima jasa cuci laundry kiloan pakaian kotor?,out_of_scope,train
+Total tagihan di kuitansi lebih mahal Rp15.000 dibanding kesepakatan chat awal,keluhan,train
+Pastel goreng sayur telur isiannya ada dagingnya gak?,tanya_produk,val
+Di sekitar toko DimoDali ada pom bensin SPBU Pertamina yang buka 24 jam?,out_of_scope,train
+Kombinasi snack box yang paling laris dan favorit di DimoDali apa ya?,rekomendasi_paket,train
+Cara pemesanan roti di Toko Roti DimoDali gimana ya alurnya?,aturan_pemesanan,train
+Kalau mau ubah varian menu snack box yang sudah dipesan maksimal H berapa ya?,aturan_pemesanan,train
+Tolong rekomendasi tempat makan sate kambing muda yang enak di Sleman barat,out_of_scope,train
+Kue soes di dalam kotak snack box kok vla-nya agak asam dan basi ya min?,keluhan,train
+Kalau mau pesan roti buat syukuran rumah baru bagusnya pesan marmer cake atau bolen ya?,rekomendasi_paket,train
+Ukuran dus snack box terlalu sempit jadi kue lempernya gepeng kejepit roti,keluhan,test
+Garlic bread-nya alot banget digigit gak ada garing-garingnya sama sekali,keluhan,train
+Apakah bisa request faktur pajak untuk pembelian instansi pemerintah?,aturan_pemesanan,train
+Apakah admin chatbot ini robot AI otomatis atau orang asli yang ketik?,out_of_scope,val
+Toko roti DimoDali ini punya cabang di Jakarta atau Surabaya gak?,aturan_pemesanan,train
+Ada paket snack box hemat harga di bawah 15 ribu gak kak?,rekomendasi_paket,test
+Jual baju gamis atau jilbab pashmina gak kak di toko rotinya?,out_of_scope,train
+Bisa pinjam uang tunai atau ada layanan paylater gak di toko ini?,out_of_scope,train
+Bagaimana ramalan zodiak Scorpio untuk urusan asmara minggu ini?,out_of_scope,test
+Untuk ketan hitam keju lumer diameter berapa ya?,tanya_produk,train
+Roti choco melt bedanya apa sama roti coklat lumer biasa?,tanya_produk,train
+Pesanan snack box saya dijanjikan jam 7 pagi siap diambil tapi jam 8.30 baru selesai dikemas,keluhan,train
+Apakah bisa pesan hari ini jam 9 pagi dan diambil sore jam 4?,aturan_pemesanan,train
+Paket snack box hemat 10 ribuan itu minimal pesan berapa kotak ya?,aturan_pemesanan,train
+Mending ketan hitam panggang atau ketan hitam keju lumer ya buat hadiah ultah?,rekomendasi_paket,train
+Kalau pesan marmer cake besar 1 biji harus PO H-1 atau bisa hari H?,aturan_pemesanan,train
+Roti piscok isinya coklat leleh atau meses biasa min?,tanya_produk,train
+Karipap DimoDali yang harga 3.500 itu isian di dalamnya apa aja ya min?,tanya_produk,train
+Ada toko kosmetik atau apotek 24 jam yang dekat dari toko roti DimoDali?,out_of_scope,test
+Pesanan snack box saya atas nama Ibu Rini kok belum siap diambil ya? Padahal acara jam 9,keluhan,test
+Apakah pizza di DimoDali pakai keju mozarella yang meleleh?,tanya_produk,val
+Untuk oleh-oleh keluar kota Jogja produk DimoDali apa yang paling tahan lama di perjalanan?,rekomendasi_paket,train
+Kemasan box marmer cake-nya kurang rapat waktu diserahkan di kasir jadi kurang higienis,keluhan,train
+Bolu ketan hitam panggang rasanya manis legit atau gurih?,tanya_produk,train
+Pesanan saya tertukar dengan pesanan orang lain ini bukan nama dan alamat saya,keluhan,test
+Bagaimana kebijakan pembatalan pesanan kalau acara dibatalkan mendadak?,aturan_pemesanan,test
+Saya bayar tunai saat mengambil pesanan di toko tapi uang kembaliannya kurang Rp10.000,keluhan,train
+Kalau saya pesan hari kamis untuk acara minggu pagi apakah masih sempat?,aturan_pemesanan,train
+Mille crepes strawberry selainya homemade atau kemasan?,tanya_produk,train
+Pastel gorengnya asin sekali sampai tidak termakan oleh tamu rapat kami,keluhan,train
+Kalau tamu arisannya suka kue asin gurih enakan pilih pastel atau tahu bakso?,rekomendasi_paket,train
+Halo min cuaca di Minggir Sleman hari ini hujan deras atau panas ya?,out_of_scope,train
+Bisa bantu susunkan menu snack box budget 500 ribu buat 40 orang tamu?,rekomendasi_paket,train
+Berapa jarak tempuh dari toko DimoDali ke Bandara YIA Kulon Progo?,out_of_scope,train
+Tolong jelaskan teori relativitas Einstein secara sederhana dong min,out_of_scope,train
+Fudgie brownies ukuran 20x20 cm itu teksturnya chewy atau cakey?,tanya_produk,train
+Mending pilih Paket A atau Paket B ya kalau buat acara arisan keluarga?,rekomendasi_paket,train
+Bedanya Paket Snack Box 10k Pilihan A sama Pilihan B apa aja ya isinya?,tanya_produk,train
+Ada rekomendasi snack box buat arisan 30 orang budget 10 ribu per box?,rekomendasi_paket,train
+Kalau tamu acaranya kebanyakan lansia snack yang cocok di box apa aja ya min?,rekomendasi_paket,test
+Bolen pisangnya kulit pastry-nya keras seperti dipanaskan ulang beberapa kali,keluhan,train
+Bisa top up saldo ShopeePay atau GoPay lewat kasir toko gak ya?,out_of_scope,test
+Minta saran paket hantaran nikahan budget 100 ribu sampai 150 ribu dong,rekomendasi_paket,train
+Saya kecewa pesan bolen pisang coklat keju tapi isinya malah coklat semua tanpa keju,keluhan,val
+Rekomendasi roti manis yang paling best seller buat dimasukkan ke snack box apa aja?,rekomendasi_paket,train
+Pemesanan resmi dilakukan lewat website atau langsung lanjut ke WhatsApp?,aturan_pemesanan,train
+Minta rekomendasi kue manis dan kue asin yang pas buat kombinasi snack box,rekomendasi_paket,train
+Kalau pesan 20 box snack box tapi diambil 2 tahap pagi dan sore bisa gak?,aturan_pemesanan,train
+Rekomendasi kue hantaran mertua yang rasanya klasik dan gak terlalu manis apa ya?,rekomendasi_paket,val
+Bisa servis ganti oli motor Honda Vario di dekat toko situ gak ya mas?,out_of_scope,val
+Lemper ayam sama kue basah snack box tahan berapa lama di suhu ruang?,tanya_produk,train
+Rekomendasi tempat wisata alam atau spot foto bagus di sekitar Sendangrejo apa ya?,out_of_scope,train
+Kalau mau bikin snack box anak-anak TK snack apa yang aman dan tidak pedas?,rekomendasi_paket,val
+Kue soes di DimoDali isian vla-nya manis legit gak kak?,tanya_produk,train
+Kalau mau pesan snack box 15 kotak aja bisa gak ya min?,aturan_pemesanan,train
+Bolu pandan mini ukurannya berapa ya? Cocok buat hantaran gak?,tanya_produk,test
+Jual peralatan dapur seperti loyang kue dan oven gas gak di sana?,out_of_scope,train
+Bisa bantu saya bikin surat lamaran kerja untuk posisi administrasi?,out_of_scope,train
+Roti tawar gandum yang saya beli kemarin lusa kok hari ini sudah muncul bercak jamur ya?,keluhan,val
+Kalau buat acara tahlilan 7 hari biasanya warga pesan paket yang mana ya mbak?,rekomendasi_paket,val
+Roti tawar milk bread potongannya tidak rapi dan hancur di bagian tengahnya,keluhan,train
+Kotak dus snack box berbau apek kardus basah bikin kuenya ikut bau,keluhan,val
+Format form pemesanan via WhatsApp apa aja yang harus saya isi ya?,aturan_pemesanan,val
+Bisa minta cap toko dan kuitansi bermaterai untuk SPJ instansi gak ya?,aturan_pemesanan,train
+buat acara kampus budget 10rb per org saran isinya apa?,rekomendasi_paket,train
+Pesanan saya dicancel mendadak H-1 dengan alasan oven rusak ini merugikan sekali!,keluhan,train
+hrg roti tawar gandum brp min?,tanya_produk,train
+Ada opsi snack box premium harga 20 ribuan per kotak gak min?,rekomendasi_paket,train
+Apakah uang DP bisa kembali kalau pesanan saya cancel H-2?,aturan_pemesanan,train
+Marmer cake mini sama marmer cake besar beda diameternya berapa?,tanya_produk,train
+Apa arti mimpi melihat kue ulang tahun bertingkat tiga menurut psikologi?,out_of_scope,train
+Roti abon di DimoDali pakai mayones manis atau gurih ya min?,tanya_produk,train
+Jual kartu perdana internet Indosat atau kuota murah gak kak?,out_of_scope,train
+Pemesanan 100 box snack box wajib DP 50% ya min?,aturan_pemesanan,train
+roti sosisnya gosong min,keluhan,train
+Bisa kasih saran paket snack box buat pengajian bapak-bapak sore ini?,rekomendasi_paket,train
+Tadi waktu unboxing donat topping meses dan glaze-nya pada nempel di tutup dusnya,keluhan,train
+Waktu kotak bolen pisang dibuka di rumah ada semutnya di dalam kemasan,keluhan,train
+Pemesanan snack box minimal H-3 itu dihitung dari jam berapa ya?,aturan_pemesanan,train
+Karipap curry puff itu rasanya pedas banget atau gurih rempah biasa?,tanya_produk,train
+Bagaimana cara mengobati kucing yang lagi sakit flu dan gak mau makan?,out_of_scope,train
+Di toko jual mie ayam bakso atau nasi goreng babat gak ya mbak?,out_of_scope,train
+buat bekal anak yg ga suka coklat pilih roti apa?,rekomendasi_paket,train
+Toko roti ini bisa menerima gadai BPKB motor atau sertifikat tanah gak?,out_of_scope,train
+Kalau total belanjaan saya Rp1.200.000 wajib bayar DP berapa persen?,aturan_pemesanan,train
+Rute tercepat dari Malioboro ke toko DimoDali naik Trans Jogja jalur apa?,out_of_scope,train
+budget 150rb buat 20 org enaknya isi apa?,rekomendasi_paket,train
+Garlic bread DimoDali renyah atau empuk teksturnya?,tanya_produk,train
+Roti tawar zebra itu campuran rasa apa ya kak?,tanya_produk,train
+Pilihan paket C saya kok tidak ada pastelnya malah diganti kletikan dobel?,keluhan,train
+Buat acara rapat dinas 2 jam rekomendasi snack yang bikin kenyang apa ya?,rekomendasi_paket,train
+Apakah bisa pesan kue ulang tahun atau cake besar H-2 sebelum acara?,aturan_pemesanan,val
+Kalau mau paket snack box custom budget 8 ribu per box tanpa dus bisa gak ya?,rekomendasi_paket,train
+Rekomendasi paket snack box untuk rapat kantor 50 orang yang isinya mengenyangkan dong kak,rekomendasi_paket,train
+Ukuran karipapnya kok mengecil ya min dibanding pesanan saya bulan lalu?,keluhan,train
+Bolen pisang coklat keju ready stock di toko sekarang?,tanya_produk,val
+Ada rekomendasi paket snack box untuk acara buka puasa bersama 40 box?,rekomendasi_paket,val
+Roti blueberry cheese ada potongan keju atau cream cheese?,tanya_produk,train
+Saya sudah transfer DP tiga hari lalu tapi admin WhatsApp belum memberikan konfirmasi pesanan,keluhan,train
+Ada roti gluten free atau roti gandum murni tanpa gula gak kak?,tanya_produk,train
+Pizza DimoDali diameternya berapa cm kak? Toppingnya ada apa aja?,tanya_produk,train
+Bisa translate kalimat ini ke bahasa Jepang atau bahasa Korea gak bot?,out_of_scope,train
+Kenapa tidak ada konfirmasi kalau varian roti sarikaya kosong dan diganti sepihak?,keluhan,val
+Rekomendasi snack box dengan kombinasi 1 roti manis 1 gorengan gurih dan 1 kue basah apa ya?,rekomendasi_paket,test
+Batas waktu reschedule jadwal pengambilan kue maksimal berapa jam sebelumnya?,aturan_pemesanan,train
+Ada nomor kontak Pak RT atau kantor lurah Sendangrejo Minggir gak ya?,out_of_scope,train
+Kenapa chat komplain saya cuma dibaca centang biru tapi gak ada penyelesaian?,keluhan,train
+Kalau ambil pesanan sendiri ke toko di Sendangrejo Minggir Sleman bisa jam berapa?,aturan_pemesanan,train
+Ada diskon khusus atau potongan harga gak kalau pesan di atas 100 box?,aturan_pemesanan,train
+Saya sudah sepakat mengambil pesanan jam tujuh pagi tapi saat datang ke toko ternyata belum siap,keluhan,test
+buat nemenin teh tawar enak kue apa min?,rekomendasi_paket,train
+Bisa rekomendasikan donat lusinan rasa apa aja yang paling laku?,rekomendasi_paket,train
+Berapa batas waktu minimal pre-order untuk marmer cake dan bolen pisang?,aturan_pemesanan,train
+Roti triple coklat blueberry susu harganya berapaan ya?,tanya_produk,train
+Paket snack box Pilihan A itu roti manisnya dapat varian rasa apa ya?,tanya_produk,train
+Berapa kurs dollar Amerika ke rupiah hari ini ya kak?,out_of_scope,train
+Ada rekomendasi roti loaf atau tawar yang cocok buat penderita diabetes / diet?,rekomendasi_paket,train
+Kue brownies kukusnya terlalu bantat dan lengket di langit-langit mulut,keluhan,train
+Kalau pesan paket snack box B rotinya bisa request roti abon gak min?,rekomendasi_paket,train
+Kalau kuota produksi toko lagi penuh pesanan PO saya bisa ditolak gak min?,aturan_pemesanan,train
+Jumlah pesanan roti abon saya kurang 2 pcs di dalam kantong plastik belanjaan,keluhan,test
+Rekomendasi roti satuan yang cocok buat sarapan anak sekolah apa aja ya?,rekomendasi_paket,train
+bantu pilih snack buat kumpul sore 25 org dong,rekomendasi_paket,val
+Kalau mau snack box yang ada isi karipap khas DimoDali bagusnya pilih paket apa ya?,rekomendasi_paket,train
+Kue marmer mini 16 cm teksturnya seret dan kering sekali pas dimakan tamu,keluhan,train
+Ada saran paket kue untuk acara syukuran kantor 25 orang?,rekomendasi_paket,train
+Lemper ayamnya nasinya agak keras dan isian ayamnya ada tulang kecilnya kak,keluhan,train
+Tahu baksonya terasa asam seperti adonan sudah basi waktu digoreng,keluhan,train
+Apakah pemesanan roti hantaran ada minimal ordernya kak?,aturan_pemesanan,train
+Min tahu berita viral artis yang lagi heboh di TikTok hari ini gak?,out_of_scope,train
+Bisa minta resep rahasia bikin adonan pastry karipap yang renyah gak kak?,out_of_scope,val
+Dua kotak snack box yang saya ambil di toko isinya basah dan kuenya jadi lembek,keluhan,train
+Ada lowongan kerja buat posisi kasir atau baker di DimoDali gak ya?,out_of_scope,train
+Kalau sudah memilih menu di website bagaimana cara melanjutkan pemesanan lewat WhatsApp?,aturan_pemesanan,test
+Fudgie brownies tahan berapa lama kalau ditaruh di kulkas?,tanya_produk,train
+Tahu bakso buat isian snack box itu disajikan goreng atau kukus min?,tanya_produk,train
+Ketan hitam keju lumer yang saya terima kejunya sedikit banget gak kayak foto di katalog,keluhan,train
+mau jenguk temen di RS bawain kue apa ya?,rekomendasi_paket,train
+Kalau budget per box Rp12.000 bisa dapat snack apa aja ya kak?,rekomendasi_paket,train
+Apakah toko roti DimoDali buka setiap hari dari jam berapa?,aturan_pemesanan,train
+Bisa dikirim pakai kurir GoSend atau GrabExpress gak min?,aturan_pemesanan,train
+Min menurutmu AI bakal menggantikan pekerjaan manusia di masa depan gak?,out_of_scope,train
+Rekomendasi kue hantaran lamaran yang cantik dan awet apa aja ya min?,rekomendasi_paket,train
+Nota pembelian fisik tidak disertakan di dalam pesanan padahal saya butuh buat kantor,keluhan,train
+Mending pesan box roti manis isi 10 atau pesan satuan ya buat oleh-oleh?,rekomendasi_paket,train
+Saran paket snack sore santai buat kumpul keluarga 15 orang apa ya kak?,rekomendasi_paket,train
+Saya pesan varian matcha kenapa yang dimasukkan ke kotak malah mille crepes vanila ya?,keluhan,train
+Bisa pesan paket snack box tanpa dus (dikemas mika plastik) gak kak?,aturan_pemesanan,train
+Kalau mau pesan bolen pisang 3 box apakah wajib pesan kemarin (H-1)?,aturan_pemesanan,val
+Saya minta nota stempel basah tapi yang dikasih cuma print-out kertas biasa tanpa cap,keluhan,train
+Alamat lengkap toko fisik DimoDali di mana ya min patokannya?,aturan_pemesanan,train
+Rasa krim susu di roti manisnya agak tengik seperti mentega lama,keluhan,train
+Kletikan di snack box bungkusnya bocor jadi snacknya sudah masuk angin,keluhan,train
+Apakah semua produk roti di Toko Roti DimoDali halal dan tanpa pengawet?,tanya_produk,train
+Admin tolong respon dong pesanan PO saya kenapa mundur 1 jam dari jadwal pengambilan?,keluhan,train
+Beli pizza 22 cm tadi sore tapi pas dibuka kejunya sudah kaku dan sausnya tumpah ke kardus,keluhan,train
+Admin punya rekomendasi drama Korea romantis yang lagi trending gak?,out_of_scope,train
+Apakah hari minggu dan tanggal merah toko tetap menerima pengambilan pesanan PO?,aturan_pemesanan,test
+Roti krim susu tekstur krimnya lumer di mulut gak?,tanya_produk,train
+Apakah harga paket snack box 10k sudah termasuk kardus snackbox-nya?,tanya_produk,train
+Menurut admin lebih enak makan bubur ayam diaduk atau tidak diaduk?,out_of_scope,train
+Mille crepes yang baru saya ambil di toko krimnya sudah meleleh berantakan di dalam dus,keluhan,train
+Pastelnya pas dimakan sudah melempem banget dan berminyak parah tolong diperhatikan ya,keluhan,train
+Roti sarikaya rasanya manis banget gak ya mbak?,tanya_produk,train
+Mille crepes matcha ready gak min hari ini?,tanya_produk,test
+Donat lusinan bisa request tulisan ucapan selamat ulang tahun gak?,tanya_produk,train
+Sistem pembayaran di sini bisa transfer bank atau scan QRIS?,aturan_pemesanan,train
+Tolong refund uang DP saya karena pesanan belum matang padahal acara sudah mulai!,keluhan,train
+Ada varian rasa apa aja buat mille crepes di DimoDali?,tanya_produk,val
+Apakah pembayaran bisa pakai kartu kredit atau e-wallet ShopeePay?,aturan_pemesanan,train
+Bisa gak pesan snack box 50 box dadakan untuk besok pagi?,aturan_pemesanan,train
+Pemesanan snack box harus pesan berapa hari sebelum acara (PO H-berapa)?,aturan_pemesanan,train
+Pesanan atas nama kantor bs diambil perwakilan?,aturan_pemesanan,test
+Min tahu lirik lagunya Denny Caknan yang judulnya Kartonyono Medot Janji gak?,out_of_scope,train
+Tolong admin bertanggung jawab acaranya sudah mulai tapi kue pesanan saya belum siap diambil!,keluhan,train
+Paket Snack Box C isinya apa aja ya? Worth it gak buat seminar kampus?,rekomendasi_paket,train
+Tolong bikinkan puisi romantis tentang roti buat pacar saya dong,out_of_scope,train
+Apakah di toko DimoDali jual pulsa Telkomsel atau token listrik PLN?,out_of_scope,train
+Kapan batas maksimal konfirmasi pembayaran DP agar pesanan langsung diproses?,aturan_pemesanan,test
+Box roti manis isi 10 pcs varian rasanya bisa kita pilih sendiri?,tanya_produk,train
+Saran kombinasi 3 kue dan 1 kletikan yang pas buat snack box rapat RT dong,rekomendasi_paket,train
+Rekomendasi kue yang cocok dipadukan dengan kopi hitam buat rapat sore,rekomendasi_paket,train
+Bisa sewa tenda dan kursi hajatan juga gak ya lewat toko ini?,out_of_scope,val
+Kletikan snack asin gurih itu bentuknya kacang atau stik krupuk?,tanya_produk,train
+Bagaimana cara merawat tanaman lidah buaya biar daunnya cepat tebal?,out_of_scope,train
+Pelayanan di toko tadi mbak kasirnya judes banget waktu saya tanya-tanya menu,keluhan,train
+Min tadi saya pesan Paket B isi 30 box tapi kok yang datang isi karipapnya kurang 5?,keluhan,train
+Kalau pesan roti manis eceran 5 biji apa harus pre-order H-1 dulu?,aturan_pemesanan,val
+Petugas toko tidak ramah saat saya menanyakan pesanan yang belum siap diambil,keluhan,train
+Dus snack box-nya waktu saya terima banyak yang penyok dan robek pinggirnya kak,keluhan,train
+Bisa fotokopi KTP dan print dokumen skripsi warna di toko ini gak?,out_of_scope,train
+Buat acara formal instansi pemerintah paket C sudah cukup pantas belum ya min?,rekomendasi_paket,train
+Bisa bayar pelunasan di tempat (COD) gak kak waktu pesanan diantar?,aturan_pemesanan,train
+Bisa request lagu pop Indonesia buat didengarkan sekarang gak min?,out_of_scope,test
+Ada jual tanaman hias aglonema atau bibit bunga anggrek gak di toko?,out_of_scope,train
+bantu reset password email dong,out_of_scope,train
+Kalau mau kirim hampers ulang tahun enakan pilih marmer cake 24cm atau fudgie brownies?,rekomendasi_paket,test
+Roti kelapa itu pakai kelapa parut gula aren atau gula putih?,tanya_produk,train
+Kira-kira kalau acara pernikahan 100 pax snack box paket mana yang paling ekonomis?,rekomendasi_paket,test
+Bisa pesan tiket kereta api tujuan Pasar Senen Jakarta lewat sini gak ya?,out_of_scope,train
+Karipap DimoDali yang harga 3.500 itu hari ini masih ready stok gak min?,tanya_produk,train
+belanja di bawah 1jt perlu DP?,aturan_pemesanan,train
+Bisa rekomendasikan kue basah tradisional yang tahan seharian untuk perjalanan?,rekomendasi_paket,train
+Minimal pemesanan snack box berapa kotak ya kak?,aturan_pemesanan,train
+Batas waktu maksimal transfer pelunasan pesanan kapan ya kak?,aturan_pemesanan,train
+Berapa ongkos kirim untuk pengantaran snack box ke daerah Mlati Sleman?,aturan_pemesanan,train
+Roti tawar milk bread itu lembut kayak shokupan jepang gak?,tanya_produk,val
+Ada paket roti besar buat acara syukuran wisudaan gak kak?,rekomendasi_paket,train
+Siapakah penemu pertama kali roti di peradaban dunia kuno?,out_of_scope,train
+Roti coklat lumer bagian dalamnya zonk cuma ada olesan coklat sedikit banget,keluhan,val
+Mille crepes blueberry harganya berapa ya per porsi?,tanya_produk,train
+Donat DimoDali kalau beli 1 lusin harganya berapa min?,tanya_produk,train
+Skor pertandingan Manchester United semalam berapa ya min?,out_of_scope,train
+Apakah Toko Roti DimoDali melayani pengiriman sampai area Sleman kota dan Jogja?,aturan_pemesanan,train
+Saya minta ganti rugi atau tukar baru karena 10 box snack kuenya pada penyok dan hancur,keluhan,train
+Topping donat 1 lusin bisa pilih campur rasa gak?,tanya_produk,train
+Cranberry cheese harganya 14 ribu itu isinya apa aja ya?,tanya_produk,train
+Kalau mau custom stiker nama acara di atas dus snack box ada biaya tambahan gak?,aturan_pemesanan,val
+Bisa bantu saya kerjakan tugas kodingan Python machine learning gak bot?,out_of_scope,train
+Lagi suntuk nih min ceritain tebak-tebakan atau lelucon lucu dong bot,out_of_scope,test
+Bisa titip jual keripik singkong buatan tetangga saya di etalase toko gak?,out_of_scope,train
+Bisa ambil pesanan jam 6 pagi sebelum toko buka buat acara seminar gak?,aturan_pemesanan,train
+Mille crepes rasa coklat harganya berapa ya kak per slice?,tanya_produk,train
+min tim bola favoritmu apa?,out_of_scope,train
+Jual bensin eceran Pertalite gak di depan toko rotinya?,out_of_scope,val
+Pemesanan roti tawar gandum dalam jumlah banyak (10 loaf) harus PO H berapa?,aturan_pemesanan,train
+Minta saran dong min brownies fudgie atau brownies kukus yang lebih disukai anak-anak?,rekomendasi_paket,train
+Marmer cake 24 cm harganya berapa ya min?,tanya_produk,test
+Apakah saya dapat nota atau invoice resmi untuk laporan pertanggungjawaban kantor?,aturan_pemesanan,train
+Ketan hitam keju lumer harus disimpan di lemari es ya?,tanya_produk,train
+buat tamu yg ga suka manis mending roti atau gorengan?,rekomendasi_paket,train
+Ketentuan bayar uang muka (DP) di Toko Roti DimoDali gimana ya?,aturan_pemesanan,train
+Bolen pisangnya isi berapa pcs ya dalam 1 box?,tanya_produk,test
+Kalau roti manis disimpan di suhu ruang bisa awet berapa hari kak?,tanya_produk,test
+Paket snack box yang ada kue soes dan lempernya itu pilihan yang mana ya kak?,tanya_produk,train
+Brownies kukus coklat ukurannya berapa x berapa cm kak?,tanya_produk,train
+Siapa presiden Indonesia yang terpilih di pemilu kemarin min?,out_of_scope,train
+Kira-kira besok harga emas Antam naik atau turun ya min?,out_of_scope,train
+Bisa custom isi snack box sesuai budget Rp13.000 per orang gak kak?,rekomendasi_paket,train
+Admin di WhatsApp slow respon banget dari kemarin pagi ditanya totalan gak dibalas-balas,keluhan,train
+stok roti abon ready min?,tanya_produk,train
+hrg bolen sebox brp min?,tanya_produk,train
+karipap 1 biji brp?,tanya_produk,train
+pastel sm lemper masih ada?,tanya_produk,train
+fudgie brownies ukuran brp cm?,tanya_produk,train
+kue soes stoknya masih ready?,tanya_produk,train
+mille crepes vanila ready skrg?,tanya_produk,train
+roti keju satuan harganya brp?,tanya_produk,train
+Bolen pisang coklat keju 1 box dapat berapa pcs ya?,tanya_produk,train
+Donat DimoDali satu lusin isinya 12 pcs bisa mix topping kan?,tanya_produk,train
+Pizza 22 cm dipotong jadi berapa slice kak dalam satu loyang?,tanya_produk,train
+stok brownies kukus sm fudgie brownies ready ga sore ini?,tanya_produk,train
+Paket Snack Box 10k Pilihan C detail isinya dapat kue apa aja?,tanya_produk,train
+Roti manis harga 4 ribuan di Paket A ada varian rasa apa aja?,tanya_produk,train
+Choco melt sama cranberry cheese stoknya ready tiap hari gak kak?,tanya_produk,train
+Kalau beli box hantaran roti manis maksimal satu dus muat berapa pcs?,tanya_produk,train
+Roti tawar gandum sama milk bread stoknya ready tiap pagi gak?,tanya_produk,train
+Bolu pandan mini tahan berapa hari kalau disimpan di suhu ruang?,tanya_produk,train
+harga mille crepes strawberry sm coklat brp per slice?,tanya_produk,train
+Tahu bakso sama pastel ukurannya gede atau ukuran snack box kak?,tanya_produk,train
+saran snack rapat 30 org,rekomendasi_paket,train
+paket hemat buat pengajian apa?,rekomendasi_paket,train
+hampers lebaran bagus kue apa?,rekomendasi_paket,train
+budget 11rb dapet snack apa?,rekomendasi_paket,train
+oleh-oleh awet pilih kue apa?,rekomendasi_paket,train
+saran kue buat ultah anak,rekomendasi_paket,train
+menu best seller sini apa?,rekomendasi_paket,train
+snack box ekonomis 50 kotak?,rekomendasi_paket,train
+Ada saran paket snack box hemat budget di bawah 12 ribu buat pengajian?,rekomendasi_paket,train
+Kalau mau kirim hampers ke dosen mending marmer cake besar atau brownies?,rekomendasi_paket,train
+saran snack box budget 10rb smpe 15rb buat 35 org dong min,rekomendasi_paket,train
+Buat oleh-oleh perjalanan jauh enakan bawa bolen pisang atau ketan hitam panggang?,rekomendasi_paket,train
+minta rekomendasi paket kue hemat buat acara karang taruna 50 pax kak,rekomendasi_paket,train
+Kalau dana 300rb buat snack rapat 25 org bagusnya ambil paket mana?,rekomendasi_paket,train
+enakan pilih bolu pandan mini atau brownies kukus buat hantaran tetangga?,rekomendasi_paket,train
+Bisa bantu pilihkan kombinasi 2 kue gurih dan 1 roti manis budget 11 ribu?,rekomendasi_paket,train
+Kalau buat suguhan tamu keluarga besar mending pesan donat lusinan atau box roti manis?,rekomendasi_paket,train
+ada rekomendasi paket snack box kenyang di bawah 15rb ga min?,rekomendasi_paket,train
+mending paket A atau paket C ya klo tamunya suka gorengan sm kue basah?,rekomendasi_paket,train
+Kalau mau hantaran lamaran budget 150rb dapet kombinasi cake apa yg bagus?,rekomendasi_paket,train
+dp nya minimal brp persen?,aturan_pemesanan,train
+toko buka jam brp min?,aturan_pemesanan,train
+lokasi dimodali dmn ya kak?,aturan_pemesanan,train
+minimal po snack box brp?,aturan_pemesanan,train
+bs bayar pake qris ga?,aturan_pemesanan,train
+snack box wajib po h-3?,aturan_pemesanan,train
+hari minggu toko tetep buka?,aturan_pemesanan,train
+pesen gojek sendiri bs kan?,aturan_pemesanan,train
+Kalau pesan 30 kotak snack box harga 10k perlu bayar DP dulu gak?,aturan_pemesanan,train
+Pesanan kue atas nama pribadi bisa diambilkan saudara atau ojol GoSend gak?,aturan_pemesanan,train
+klo pesen bolen 2 box buat besok sore masih bs po h-1 ga?,aturan_pemesanan,train
+Kalau habis pilih paket di web cara lanjut konfirmasi ke WA admin gimana?,aturan_pemesanan,train
+Batas konfirmasi transfer DP maksimal berapa hari sebelum jadwal ambil?,aturan_pemesanan,train
+Kalau mau ambil pesanan pagi jam 7 pas toko baru buka apakah sudah bisa?,aturan_pemesanan,train
+pesen 50 box total 500rb wajib dp 50% atau bayar pas ambil?,aturan_pemesanan,train
+Nomor rekening transfer bank buat pembayaran PO minta di mana ya kak?,aturan_pemesanan,train
+Kalau cuma beli marmer cake 1 loyang apakah harus PO dulu atau ada batas minimal?,aturan_pemesanan,train
+Kalau mau ganti jam pengambilan pesanan di hari yang sama harus kabari admin WA dulu?,aturan_pemesanan,train
+pembelian roti manis eceran langsung datang ke toko tanpa po bisa kan?,aturan_pemesanan,train
+Cara hitung aturan wajib DP 50 persen itu kalau total belanja berapa rupiah?,aturan_pemesanan,train
+bolen sy bawahnya gosong min,keluhan,train
+vla kue soesnya agak kecut,keluhan,train
+roti coklatnya keras bgt min,keluhan,train
+kembalian sy kurang 5rb mbak,keluhan,train
+kulit karipapnya melempem berminyak bgt,keluhan,train
+pesenan sy blm disiapin min,keluhan,train
+chat wa sy blm dibales,keluhan,train
+isi donatnya kurang satu biji,keluhan,train
+Pesanan snack box saya pas dihitung di rumah kurang 2 kotak gimana ini min?,keluhan,train
+Admin WA dari tadi pagi saya kirim bukti transfer DP belum dibalas juga,keluhan,train
+Kenapa isi Paket A saya tahunya diganti kletikan tanpa konfirmasi dulu?,keluhan,train
+Potongan pizza 22 cm-nya berantakan kejunya nempel semua di kardus atas,keluhan,train
+Saya pesan roti blueberry cheese 5 biji kok yang masuk kantong malah roti kelapa?,keluhan,train
+Lemper ayam di snack box tadi pagi ada yang nasinya masih agak mentah keras,keluhan,train
+brownies kukusnya kemanisan bgt sm agak bantat bagian bawahnya,keluhan,train
+Dus kemasan hantaran roti manisnya sobek di bagian pegangan pas saya terima,keluhan,train
+Roti abonnya hari ini mayonesnya dikit banget jadi seret pas dimakan,keluhan,train
+kecewa bgt pesen mille crepes matcha tp rasanya hambar ga berasa matchanya,keluhan,train
+tahu baksonya dingin bgt sm agak asem pas acara rapat dimulai,keluhan,train
+Waktu saya ambil pesanan jam 9 pagi mbak yang jaga toko ketus banget jawabnya,keluhan,train
+cuaca sleman mendung ga min?,out_of_scope,train
+jual es batu kristal ga?,out_of_scope,train
+jadwal krl jogja jam brp?,out_of_scope,train
+bs bayar listrik pln ga?,out_of_scope,train
+info loker part time ada?,out_of_scope,train
+bengkel tambal ban deket mana?,out_of_scope,train
+prediksi skor timnas nanti malem?,out_of_scope,train
+cara benerin laptop blue screen?,out_of_scope,train
+Min tau jadwal kereta bandara YIA paling pagi jam berapa gak?,out_of_scope,train
+Info kost putra murah dekat kampus UGM atau UNY ada gak ya min?,out_of_scope,train
+Harga tiket masuk Candi Borobudur sekarang berapa per orang ya?,out_of_scope,train
+bantu kerjain soal matematika integral ini dong bot,out_of_scope,train
+Min punya kontak jasa sewa mobil lepas kunci di Jogja gak?,out_of_scope,train
+Kalau mau perpanjang SIM keliling di Sleman hari ini lokasinya di mana ya?,out_of_scope,train
+toko ini terima jasa sablon kaos atau cetak banner acara ga?,out_of_scope,train
+Rekomendasi tempat nongkrong kopi wifi kencang buka 24 jam di Jogja mana ya?,out_of_scope,train
+min cara daftar beasiswa kuliah semester 5 syaratnya apa aja?,out_of_scope,train
+Jual bahan kue kayak tepung terigu ragi sama margarin kiloan gak kak?,out_of_scope,train
+Bisa tukar uang pecahan kecil buat amplop lebaran gak di kasir toko?,out_of_scope,train
+tolong buatin caption instagram keren buat acara seminar kampus dong,out_of_scope,train
