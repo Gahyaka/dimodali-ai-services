@@ -1,8 +1,10 @@
 import os
 import re
-from typing import Dict, Tuple
 import joblib
+import logging
 from app.core.config import settings
+from typing import Dict, Tuple
+
 
 INTENT_CLASSES = [
     "tanya_produk",
@@ -14,9 +16,28 @@ INTENT_CLASSES = [
 
 GREETING_PATTERN = re.compile(
     r"^(halo+|hallo+|hai+|hi+|p+|permisi|assalamualaikum|assalamu'alaikum|"
-    r"selamat\s+(pagi|siang|sore|malam)|pagi|siang|sore|malam)[\s!.,?]*$",
+    r"selamat\s+(pagi|siang|sore|malam)|pagi|siang|sore|malam)"
+    r"(?:\s+(?:kak|ka|min|admin|dimodali))?[\s!.,?]*$",
     re.IGNORECASE,
 )
+
+SLANGWORDS = {
+    "brp": "berapa", "hrg": "harga", "yg": "yang", "dgn": "dengan",
+    "utk": "untuk", "bs": "bisa", "gk": "tidak", "ga": "tidak",
+    "gak": "tidak", "nggak": "tidak", "blm": "belum", "udh": "sudah",
+    "sdh": "sudah", "masi": "masih", "abis": "habis", "bgt": "banget",
+    "maks": "maksimal", "tgl": "tanggal", "trf": "transfer", "jd": "jadi",
+    "hrs": "harus", "org": "orang", "gmn": "gimana", "dmn": "dimana",
+    "klo": "kalau", "kl": "kalau", "pesen": "pesan", "tp": "tapi",
+    "sm": "sama", "sy": "saya", "bkn": "bukan", "pke": "pakai",
+    "pake": "pakai", "pesenan": "pesanan", "dp": "uang muka",
+}
+
+AMBIGUOUS_INPUTS = {
+    "pesan", "roti", "mau", "beli",
+}
+
+logger = logging.getLogger(__name__)
 
 
 class IntentService:
@@ -29,45 +50,53 @@ class IntentService:
     def _load_artifacts(self) -> None:
         vec_path = os.path.join(settings.MODEL_DIR, "tfidf_vectorizer.pkl")
         clf_path = os.path.join(settings.MODEL_DIR, "intent_classifier.pkl")
-        if os.path.exists(vec_path) and os.path.exists(clf_path):
-            self.vectorizer = joblib.load(vec_path)
-            self.classifier = joblib.load(clf_path)
-            self.is_ready = True
+
+        try:
+            if os.path.exists(vec_path) and os.path.exists(clf_path):
+                self.vectorizer = joblib.load(vec_path)
+                self.classifier = joblib.load(clf_path)
+                if set(self.classifier.classes_) != set(INTENT_CLASSES):
+                    raise ValueError("Kelas model tidak sesuai")
+
+                self.is_ready = True
+                logger.info("Model berhasil dimuat")
+            else:
+                raise FileNotFoundError("File model tidak ditemukan!")
+
+        except Exception:
+            self.classifier = None
+            self.vectorizer = None
+            self.is_ready = False
+            logger.exception("Gagal memuat model dan vectorizer")
 
     def is_greeting(self, text: str) -> bool:
         return bool(GREETING_PATTERN.match(text.strip()))
 
+    def is_ambiguous(self, text: str) -> bool:
+        return self._preprocess(text) in AMBIGUOUS_INPUTS
+
     def _preprocess(self, text: str) -> str:
-        text = text.lower().strip()
+        text = str(text).lower().strip()
+        text = re.sub(r"\bh-(\d+)\b", r"h\1", text)
+        text = re.sub(r"\b(\d+)\s*(rb|k)\b", r"\1 ribu", text)
+        text = re.sub(r"\b(\d+)\s*jt\b", r"\1 juta", text)
         text = re.sub(r"[^a-z0-9\s]", " ", text)
-        return re.sub(r"\s+", " ", text).strip()
+
+        return " ".join(SLANGWORDS.get(word, word) for word in text.split())
 
     def predict(self, text: str) -> Tuple[str, float, Dict[str, float]]:
+        if not self.is_ready:
+            raise RuntimeError("Model Intent belum siap")
+
         clean_text = self._preprocess(text)
 
-        # Jika model .pkl sudah dilatih di Minggu 1, gunakan inferensi Scikit-Learn
-        if self.is_ready and self.vectorizer and self.classifier:
-            vec = self.vectorizer.transform([clean_text])
-            probs = self.classifier.predict_proba(vec)[0]
-            classes = list(self.classifier.classes_)
-            prob_map = {cls: round(float(p), 4) for cls, p in zip(classes, probs)}
-            best_intent = max(prob_map, key=prob_map.get)
-            return best_intent, prob_map[best_intent], prob_map
+        vec = self.vectorizer.transform([clean_text])
+        probs = self.classifier.predict_proba(vec)[0]
+        classes = list(self.classifier.classes_)
+        prob_map = {cls: float(p) for cls, p in zip(classes, probs)}
+        best_intent = max(prob_map, key=prob_map.get)
 
-        # Fallback rule-based sementara sebelum file .pkl tersedia
-        if any(k in clean_text for k in ["rusak", "basi", "komplain", "kecewa", "salah pesanan"]):
-            intent = "keluhan"
-        elif any(k in clean_text for k in ["po", "pre order", "dp", "jam buka", "alamat", "lokasi", "bayar"]):
-            intent = "aturan_pemesanan"
-        elif any(k in clean_text for k in ["budget", "anggaran", "rekomendasi", "snack box", "paket", "acara"]):
-            intent = "rekomendasi_paket"
-        elif any(k in clean_text for k in ["bolen", "pizza", "roti", "harga", "varian", "rasa", "tahan"]):
-            intent = "tanya_produk"
-        else:
-            intent = "out_of_scope"
-
-        prob_map = {cls: (0.85 if cls == intent else 0.0375) for cls in INTENT_CLASSES}
-        return intent, 0.85, prob_map
+        return best_intent, prob_map[best_intent], prob_map
 
 
 intent_service = IntentService()
