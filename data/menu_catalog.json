@@ -1,0 +1,1377 @@
+{
+  "store_name": "Toko Roti DimoDali",
+  "currency": "IDR",
+  "version": "1.2",
+  "last_updated": "2026-11-28",
+  "total_products": 43,
+  "store_info": {
+    "address": "Sidomulyo, Sendangrejo, Kec. Minggir, Kabupaten Sleman, Daerah Istimewa Yogyakarta",
+    "coordinates": {
+      "lat": -7.7278186,
+      "lng": 110.2680552
+    },
+    "google_maps_url": "https://maps.app.goo.gl/4z3buDS4FJ5o3escA",
+    "instagram_url": "https://www.instagram.com/dimodalibakery/",
+    "operating_hours": "Setiap hari (Senin – Minggu) pukul 07.00 – 19.00 WIB",
+    "peak_days": "Hari efektif sekolah (Senin – Jumat)",
+    "peak_hours": [
+      "Senin – Jumat pukul 07.00 – 07.30 WIB (hari efektif sekolah, bekal anak)",
+      "Setiap sore pukul 16.00 WIB (konsumsi keluarga)"
+    ],
+    "payment_methods": [
+      "Tunai (Cash) di toko",
+      "QRIS di toko",
+      "Transfer Bank (wajib untuk DP Pre-Order atau pemesanan jarak jauh)"
+    ],
+    "fulfillment_methods": [
+      "Self Pick-Up langsung di toko",
+      "Kurir instan (GoSend/GrabExpress) dipesan mandiri oleh pembeli"
+    ],
+    "hero_products": [
+      "Karipap DimoDali (Curry Puff)",
+      "Bolen Pisang Coklat Keju (1 Box)",
+      "Pizza DimoDali (Diameter 22 cm)",
+      "Mille Crepes"
+    ]
+  },
+  "catalog": [
+    {
+      "item_id": "KUE-001",
+      "name": "Ketan Hitam Keju Lumer",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Keju Lumer"
+      ],
+      "unit_label": "loyang",
+      "price_per_unit": 45000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "2–3 hari (disarankan simpan di kulkas)",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "gurih",
+        "keju",
+        "ketan-hitam",
+        "hantaran",
+        "dingin"
+      ],
+      "description": "Kue ketan hitam lembut dengan topping keju lumer melimpah ukuran diameter 16 cm.",
+      "photo_drive_url": "https://drive.google.com/file/d/1YtZnDiPEeaROQm9-YCuHWsv-dTqTScMA/view?usp=sharing",
+      "image_local_path": "/images/menu/KUE-001.webp"
+    },
+    {
+      "item_id": "MIL-002",
+      "name": "Mille Crepes Coklat",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Coklat"
+      ],
+      "unit_label": "slice",
+      "price_per_unit": 19000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "2–3 hari (disarankan simpan di kulkas)",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": true,
+      "tags": [
+        "manis",
+        "coklat",
+        "dessert",
+        "dingin",
+        "best-seller"
+      ],
+      "description": "Kue mille crepes berlapis lembut dengan krim rasa coklat.",
+      "photo_drive_url": "https://drive.google.com/file/d/1GbIFrDbfgjsKwa7Ud90QgpUoKeY9p3ie/view?usp=drive_link",
+      "image_local_path": "/images/menu/MIL-002.webp"
+    },
+    {
+      "item_id": "MIL-003",
+      "name": "Mille Crepes Strawberry",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Strawberry"
+      ],
+      "unit_label": "slice",
+      "price_per_unit": 19000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "2–3 hari (disarankan simpan di kulkas)",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": true,
+      "tags": [
+        "manis",
+        "segar",
+        "buah",
+        "dessert",
+        "dingin",
+        "best-seller"
+      ],
+      "description": "Kue mille crepes berlapis lembut dengan krim dan selai strawberry.",
+      "photo_drive_url": "https://drive.google.com/file/d/1fMeRxMgGh5m4rSPomoaqNHz4rfM0K10D/view?usp=drive_link",
+      "image_local_path": "/images/menu/MIL-003.webp"
+    },
+    {
+      "item_id": "MIL-004",
+      "name": "Mille Crepes Vanila",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Vanila"
+      ],
+      "unit_label": "slice",
+      "price_per_unit": 15000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "2–3 hari (disarankan simpan di kulkas)",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": true,
+      "tags": [
+        "manis",
+        "lembut",
+        "vanila",
+        "dessert",
+        "dingin",
+        "best-seller"
+      ],
+      "description": "Kue mille crepes klasik berlapis lembut dengan krim vanila.",
+      "photo_drive_url": "https://drive.google.com/file/d/1QNuFZtleTu7tn5PTXwffV8TIFht9s4kx/view?usp=drive_link",
+      "image_local_path": "/images/menu/MIL-004.webp"
+    },
+    {
+      "item_id": "MIL-005",
+      "name": "Mille Crepes Blueberry",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Blueberry"
+      ],
+      "unit_label": "slice",
+      "price_per_unit": 18000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "2–3 hari (disarankan simpan di kulkas)",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": true,
+      "tags": [
+        "manis",
+        "segar",
+        "buah",
+        "dessert",
+        "dingin",
+        "best-seller"
+      ],
+      "description": "Kue mille crepes berlapis lembut dengan krim dan selai blueberry.",
+      "photo_drive_url": "https://drive.google.com/file/d/1rqHkcGvyGUo0mGLWlFu4aUmGjCPBYj6x/view?usp=drive_link",
+      "image_local_path": "/images/menu/MIL-005.webp"
+    },
+    {
+      "item_id": "MIL-006",
+      "name": "Mille Crepes Matcha",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Matcha"
+      ],
+      "unit_label": "slice",
+      "price_per_unit": 18000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "2–3 hari (disarankan simpan di kulkas)",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": true,
+      "tags": [
+        "manis",
+        "matcha",
+        "dessert",
+        "dingin",
+        "best-seller"
+      ],
+      "description": "Kue mille crepes berlapis lembut dengan krim rasa matcha.",
+      "photo_drive_url": "https://drive.google.com/file/d/1GdeUD82XFKw0vwoG6vZY9T36Rw5E1bt2/view?usp=drive_link",
+      "image_local_path": "/images/menu/MIL-006.webp"
+    },
+    {
+      "item_id": "ROT-007",
+      "name": "Roti Tawar Gandum",
+      "category": "Roti Tawar dan Loaf",
+      "variants": [
+        "Gandum"
+      ],
+      "unit_label": "loaf",
+      "price_per_unit": 20000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "tawar",
+        "gandum",
+        "sarapan",
+        "rendah-manis"
+      ],
+      "description": "Roti tawar gandum lembut dan mengenyangkan untuk sarapan atau bekal.",
+      "photo_drive_url": "https://drive.google.com/file/d/1MOrdimZdxgyltULWsK0KvhFf0Rsom5U0/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-007.webp"
+    },
+    {
+      "item_id": "ROT-008",
+      "name": "Roti Tawar Zebra",
+      "category": "Roti Tawar dan Loaf",
+      "variants": [
+        "Zebra (Coklat Original)"
+      ],
+      "unit_label": "loaf",
+      "price_per_unit": 20000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "tawar",
+        "manis",
+        "coklat",
+        "sarapan"
+      ],
+      "description": "Roti tawar motif zebra perpaduan adonan coklat dan original.",
+      "photo_drive_url": "https://drive.google.com/file/d/14NLAdpVHiN4Nr9me_-sVeR7mTpjfSkjw/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-008.webp"
+    },
+    {
+      "item_id": "ROT-009",
+      "name": "Roti Tawar Milk Bread",
+      "category": "Roti Tawar dan Loaf",
+      "variants": [
+        "Milk Bread (Susu)"
+      ],
+      "unit_label": "loaf",
+      "price_per_unit": 16000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "tawar",
+        "susu",
+        "lembut",
+        "sarapan"
+      ],
+      "description": "Roti tawar susu bertekstur empuk dan lembut.",
+      "photo_drive_url": "https://drive.google.com/file/d/1DD5A3Yq9VQvLf8jo1FPqVI9lXtxNH0zO/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-009.webp"
+    },
+    {
+      "item_id": "ROT-010",
+      "name": "Roti Caterpillar Pisang",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Pisang"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "pisang",
+        "roti-satuan",
+        "bekal-anak",
+        "snack-box"
+      ],
+      "description": "Roti manis bentuk caterpillar dengan isian pisang.",
+      "photo_drive_url": "https://drive.google.com/file/d/13fCbkOsA50umYDXGWkCbWHsc1Zh0zXfB/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-010.webp"
+    },
+    {
+      "item_id": "ROT-011",
+      "name": "Roti Piscok (Pisang Coklat)",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Pisang Coklat"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "pisang",
+        "coklat",
+        "roti-satuan",
+        "bekal-anak",
+        "snack-box"
+      ],
+      "description": "Roti manis empuk dengan perpaduan isian pisang dan coklat.",
+      "photo_drive_url": "https://drive.google.com/file/d/1Xkd-VRI86x18taSuI03SKcm-GSRWw5Lw/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-011.webp"
+    },
+    {
+      "item_id": "ROT-012",
+      "name": "Roti Caterpillar Sosis",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Sosis"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "gurih",
+        "asin",
+        "sosis",
+        "roti-satuan",
+        "bekal-anak",
+        "snack-box"
+      ],
+      "description": "Roti empuk berbentuk caterpillar dengan isian sosis gurih.",
+      "photo_drive_url": "https://drive.google.com/file/d/1CcTnpqIxsJra9KUTYNVXIW6Ns4R_R98l/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-012.webp"
+    },
+    {
+      "item_id": "ROT-013",
+      "name": "Roti Abon",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Abon"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 8000,
+      "price_per_box": 80000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "gurih",
+        "asin",
+        "abon",
+        "roti-satuan",
+        "snack-box"
+      ],
+      "description": "Roti empuk dengan taburan abon gurih melimpah.",
+      "photo_drive_url": "https://drive.google.com/file/d/1Ka8xy8ReuID2XLgxe3Ox3k39JSLNRJmV/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-013.webp"
+    },
+    {
+      "item_id": "ROT-014",
+      "name": "Roti Krim Mesis",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Krim Mesis"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "coklat",
+        "roti-satuan",
+        "bekal-anak",
+        "snack-box"
+      ],
+      "description": "Roti manis klasik dengan olesan krim lembut dan taburan mesis coklat.",
+      "photo_drive_url": "https://drive.google.com/file/d/16FuE1_93Ro3VNmP6bSRNbf8jX4UhzUfg/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-014.webp"
+    },
+    {
+      "item_id": "ROT-015",
+      "name": "Roti Triple (Coklat, Blueberry, Susu)",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Coklat, Blueberry, Susu"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "coklat",
+        "buah",
+        "susu",
+        "roti-satuan",
+        "snack-box"
+      ],
+      "description": "Roti manis tiga rasa sekaligus dalam satu roti: coklat, blueberry, dan susu.",
+      "photo_drive_url": "https://drive.google.com/file/d/1hpEwin4s34BX0hHvDyhU9r37njntptLD/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-015.webp"
+    },
+    {
+      "item_id": "KUE-016",
+      "name": "Garlic Bread",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Garlic Butter"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 8000,
+      "price_per_box": 80000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "gurih",
+        "asin",
+        "roti-satuan",
+        "snack-box"
+      ],
+      "description": "Roti gurih dengan olesan mentega bawang putih harum.",
+      "photo_drive_url": "https://drive.google.com/file/d/1YGDgWafnNFUirFDXfx6OTaIsviKh5zz2/view?usp=drive_link",
+      "image_local_path": "/images/menu/KUE-016.webp"
+    },
+    {
+      "item_id": "ROT-017",
+      "name": "Roti Sarikaya",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Sarikaya"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "tradisional",
+        "roti-satuan",
+        "snack-box"
+      ],
+      "description": "Roti manis empuk dengan isian selai sarikaya.",
+      "photo_drive_url": "https://drive.google.com/file/d/1wesfv83Lu8tYk0YxUEpm17Kf92gtm1Lt/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-017.webp"
+    },
+    {
+      "item_id": "ROT-018",
+      "name": "Roti Kelapa",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Kelapa"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 4000,
+      "price_per_box": 40000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "gurih",
+        "tradisional",
+        "roti-satuan",
+        "snack-box"
+      ],
+      "description": "Roti manis empuk dengan isian parutan kelapa manis gurih.",
+      "photo_drive_url": "https://drive.google.com/file/d/1NuUykGd9tloWCAptjJI_P_aYYz-knKDE/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-018.webp"
+    },
+    {
+      "item_id": "ROT-019",
+      "name": "Roti Krim Susu",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Krim Susu"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "susu",
+        "lembut",
+        "roti-satuan",
+        "bekal-anak",
+        "snack-box"
+      ],
+      "description": "Roti manis empuk dengan isian krim susu lembut.",
+      "photo_drive_url": "https://drive.google.com/file/d/1QlJmB0mDLGtOJR4GEd4s_aIvKLYZZY1o/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-019.webp"
+    },
+    {
+      "item_id": "ROT-020",
+      "name": "Roti Keju",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Keju"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "gurih",
+        "keju",
+        "roti-satuan",
+        "bekal-anak",
+        "snack-box"
+      ],
+      "description": "Roti manis empuk dengan isian dan taburan keju.",
+      "photo_drive_url": "https://drive.google.com/file/d/161CNJC1yyhzrfUWRKACfpCTaDRehHARE/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-020.webp"
+    },
+    {
+      "item_id": "ROT-021",
+      "name": "Roti Blueberry Cheese",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Blueberry Cheese"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 6000,
+      "price_per_box": 60000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "gurih",
+        "keju",
+        "buah",
+        "roti-satuan",
+        "snack-box"
+      ],
+      "description": "Roti manis perpaduan selai blueberry segar dan keju gurih.",
+      "photo_drive_url": "https://drive.google.com/file/d/11o9Qolwim2HOn1yi1FEB_DqCp8yXLaNu/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-021.webp"
+    },
+    {
+      "item_id": "ROT-022",
+      "name": "Roti Coklat Lumer",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Coklat Lumer"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "coklat",
+        "roti-satuan",
+        "bekal-anak",
+        "snack-box"
+      ],
+      "description": "Roti manis empuk dengan isian pasta coklat lumer.",
+      "photo_drive_url": "https://drive.google.com/file/d/1jspLjWdwxPDXjEV6XrT8WkRQ5dbCTZLP/view?usp=drive_link",
+      "image_local_path": "/images/menu/ROT-022.webp"
+    },
+    {
+      "item_id": "KUE-023",
+      "name": "Choco Melt",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Choco Melt"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 14000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "coklat",
+        "roti-spesial"
+      ],
+      "description": "Roti coklat ukuran spesial dengan isian dan lelehan coklat melimpah.",
+      "photo_drive_url": "https://drive.google.com/file/d/1IXlMq0Kkf8jvaZyC9D1L5-Mu-TPS0iE7/view?usp=drive_link",
+      "image_local_path": "/images/menu/KUE-023.webp"
+    },
+    {
+      "item_id": "KUE-024",
+      "name": "Cranberry Cheese",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Cranberry Cheese"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 14000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "gurih",
+        "keju",
+        "buah",
+        "roti-spesial"
+      ],
+      "description": "Roti spesial perpaduan buah cranberry manis asam dan potongan keju.",
+      "photo_drive_url": "https://drive.google.com/file/d/1hzLFSDAcF1uFgwEgh5vuwF0pm2MICad-/view?usp=drive_link",
+      "image_local_path": "/images/menu/KUE-024.webp"
+    },
+    {
+      "item_id": "PIZ-025",
+      "name": "Pizza DimoDali (Diameter 22 cm)",
+      "category": "Pizza dan Savory",
+      "variants": [
+        "Sosis Jamur Mozarella Bolognese"
+      ],
+      "unit_label": "loyang",
+      "price_per_unit": 30000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "1–2 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": true,
+      "tags": [
+        "gurih",
+        "asin",
+        "keju",
+        "sosis",
+        "mengenyangkan",
+        "best-seller"
+      ],
+      "description": "Pizza ukuran diameter 22 cm dengan topping sosis, jamur, bawang bombay, keju cheddar, mozarella, saus bolognese, dan saus tomat.",
+      "photo_drive_url": "https://drive.google.com/file/d/1S71B--_0g_EpmHT0ITSSEqtKS7L-v5Mw/view?usp=drive_link",
+      "image_local_path": "/images/menu/PIZ-025.webp"
+    },
+    {
+      "item_id": "DON-026",
+      "name": "Donat DimoDali (1 Lusin)",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Campur Aneka Topping"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 3500,
+      "price_per_box": 42000,
+      "box_quantity": 12,
+      "shelf_life": "2–3 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "donat",
+        "box-hantaran",
+        "bekal-anak"
+      ],
+      "description": "Paket donat empuk 1 lusin (12 pcs) dengan aneka pilihan topping manis.",
+      "photo_drive_url": "https://drive.google.com/file/d/1Ie6_hTdV6C7-HaOTsE5xuuJz_WTZVWnl/view?usp=drive_link",
+      "image_local_path": "/images/menu/DON-026.webp"
+    },
+    {
+      "item_id": "CAK-027",
+      "name": "Pandan Mini (Diameter 16 cm)",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Pandan"
+      ],
+      "unit_label": "loyang",
+      "price_per_unit": 35000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "pandan",
+        "lembut",
+        "hantaran",
+        "oleh-oleh"
+      ],
+      "description": "Bolu pandan lembut harum ukuran mini diameter 16 cm, cocok untuk syukuran dan hantaran.",
+      "photo_drive_url": "https://drive.google.com/file/d/1zBZxsiA6reWr3B5puZLV75ThTjIBCBOT/view?usp=drive_link",
+      "image_local_path": "/images/menu/CAK-027.webp"
+    },
+    {
+      "item_id": "CAK-028",
+      "name": "Marmer Cake Mini (Diameter 16 cm)",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Original"
+      ],
+      "unit_label": "loyang",
+      "price_per_unit": 45000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "klasik",
+        "bolu",
+        "hantaran",
+        "oleh-oleh"
+      ],
+      "description": "Marmer cake lembut ukuran mini diameter 16 cm, cocok untuk suguhan keluarga dan hantaran.",
+      "photo_drive_url": "https://drive.google.com/file/d/1BjSNGzV6paFUm91EXu1ocGCniv1IUmXm/view?usp=drive_link",
+      "image_local_path": "/images/menu/CAK-028.webp"
+    },
+    {
+      "item_id": "CAK-029",
+      "name": "Marmer Cake Besar (Diameter 24 cm)",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Original"
+      ],
+      "unit_label": "loyang",
+      "price_per_unit": 75000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "klasik",
+        "bolu",
+        "hantaran",
+        "syukuran",
+        "oleh-oleh"
+      ],
+      "description": "Marmer cake ukuran besar diameter 24 cm untuk acara syukuran, suguhan tamu, dan hantaran.",
+      "photo_drive_url": "https://drive.google.com/file/d/1uDmCSdFkwUEScF72SgLsTFY2YcLp3nEw/view?usp=drive_link",
+      "image_local_path": "/images/menu/CAK-029.webp"
+    },
+    {
+      "item_id": "CAK-030",
+      "name": "Ketan Hitam Panggang (Diameter 22 cm)",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Ketan Hitam"
+      ],
+      "unit_label": "loyang",
+      "price_per_unit": 55000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "ketan-hitam",
+        "klasik",
+        "hantaran",
+        "oleh-oleh"
+      ],
+      "description": "Bolu ketan hitam panggang ukuran diameter 22 cm, awet untuk oleh-oleh dan hantaran.",
+      "photo_drive_url": "https://drive.google.com/file/d/1wHfnLkZGlPi3mJ9eN_ApJwW4MTLylT26/view?usp=drive_link",
+      "image_local_path": "/images/menu/CAK-030.webp"
+    },
+    {
+      "item_id": "CAK-031",
+      "name": "Fudgie Brownies (Ukuran 20x20 cm)",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Original Shiny Crust",
+        "Custom Topping"
+      ],
+      "unit_label": "loyang",
+      "price_per_unit": 80000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "coklat",
+        "brownies",
+        "hantaran",
+        "oleh-oleh"
+      ],
+      "description": "Fudgie brownies panggang ukuran 20x20 cm dengan harga mulai Rp80.000 menyesuaikan pilihan topping.",
+      "photo_drive_url": "https://drive.google.com/file/d/1PvUWBPEGPLJK5qixkU-I-QRv7GBxCbv3/view?usp=drive_link",
+      "image_local_path": "/images/menu/CAK-031.webp"
+    },
+    {
+      "item_id": "CAK-032",
+      "name": "Brownies Kukus (Ukuran 20x10 cm)",
+      "category": "Kue dan Dessert",
+      "variants": [
+        "Coklat"
+      ],
+      "unit_label": "loyang",
+      "price_per_unit": 40000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "coklat",
+        "brownies",
+        "lembut",
+        "hantaran"
+      ],
+      "description": "Brownies kukus coklat lembut ukuran 20x10 cm.",
+      "photo_drive_url": "https://drive.google.com/file/d/1QGQ0XvellljjNSW7-daPBSvzML6Ja88z/view?usp=drive_link",
+      "image_local_path": "/images/menu/CAK-032.webp"
+    },
+    {
+      "item_id": "KUE-033",
+      "name": "Karipap DimoDali (Curry Puff)",
+      "category": "Gorengan dan Basah",
+      "variants": [
+        "Original"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 3500,
+      "price_per_box": 35000,
+      "box_quantity": 10,
+      "shelf_life": "1–2 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": true,
+      "tags": [
+        "gurih",
+        "asin",
+        "gorengan",
+        "snack-box",
+        "best-seller"
+      ],
+      "description": "Pastry karipap (curry puff) renyah berlapis dengan isian gurih berbumbu rempah khas DimoDali (Hero Product).",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/KUE-033.webp"
+    },
+    {
+      "item_id": "KUE-034",
+      "name": "Bolen Pisang Coklat Keju (1 Box)",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Pisang Coklat Keju"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 3500,
+      "price_per_box": 35000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": true,
+      "tags": [
+        "manis",
+        "gurih",
+        "pisang",
+        "coklat",
+        "keju",
+        "oleh-oleh",
+        "hantaran",
+        "best-seller"
+      ],
+      "description": "Pastry bolen pisang coklat keju renyah berlapis kemasan 1 box isi 10 pcs (Hero Product).",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/KUE-034.webp"
+    },
+    {
+      "item_id": "BOX-035",
+      "name": "Box Roti Manis Aneka Rasa (Isi 10 Pcs)",
+      "category": "Roti Manis dan Pastry",
+      "variants": [
+        "Campur Pilihan Roti Manis"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 5000,
+      "price_per_box": 50000,
+      "box_quantity": 10,
+      "shelf_life": "3–4 hari suhu ruang",
+      "min_order_po": 1,
+      "po_days": 1,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "gurih",
+        "box-hantaran",
+        "oleh-oleh",
+        "syukuran"
+      ],
+      "description": "Box besar hantaran berisi maksimal 10 pcs aneka roti manis sesuai pilihan pembeli (harga mengikuti varian roti Rp4.000–Rp8.000/pcs).",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/BOX-035.webp"
+    },
+    {
+      "item_id": "SNK-036",
+      "name": "Lemper Ayam",
+      "category": "Gorengan dan Basah",
+      "variants": [
+        "Ayam"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 2500,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "1 hari suhu ruang (disarankan konsumsi di hari acara)",
+      "min_order_po": 20,
+      "po_days": 3,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "gurih",
+        "asin",
+        "kue-basah",
+        "tradisional",
+        "mengenyangkan",
+        "snack-box"
+      ],
+      "description": "Lemper ketan pulen isi ayam gurih khusus isian Snack Box.",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/SNK-036.webp"
+    },
+    {
+      "item_id": "SNK-037",
+      "name": "Pastel",
+      "category": "Gorengan dan Basah",
+      "variants": [
+        "Original"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 2500,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "1 hari suhu ruang (disarankan konsumsi di hari acara)",
+      "min_order_po": 20,
+      "po_days": 3,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "gurih",
+        "asin",
+        "gorengan",
+        "snack-box"
+      ],
+      "description": "Pastel goreng kulit renyah dengan isian gurih khusus komponen Snack Box.",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/SNK-037.webp"
+    },
+    {
+      "item_id": "SNK-038",
+      "name": "Tahu Bakso",
+      "category": "Gorengan dan Basah",
+      "variants": [
+        "Original"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 2500,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "1 hari suhu ruang (disarankan konsumsi di hari acara)",
+      "min_order_po": 20,
+      "po_days": 3,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "gurih",
+        "asin",
+        "gorengan",
+        "mengenyangkan",
+        "snack-box"
+      ],
+      "description": "Tahu bakso gurih khusus komponen isian Snack Box.",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/SNK-038.webp"
+    },
+    {
+      "item_id": "SNK-039",
+      "name": "Kue Soes",
+      "category": "Gorengan dan Basah",
+      "variants": [
+        "Vla"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 3000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "1 hari suhu ruang (disarankan konsumsi di hari acara)",
+      "min_order_po": 20,
+      "po_days": 3,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "manis",
+        "lembut",
+        "kue-basah",
+        "snack-box"
+      ],
+      "description": "Kue soes lembut dengan isian vla manis khusus komponen Snack Box.",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/SNK-039.webp"
+    },
+    {
+      "item_id": "SNK-040",
+      "name": "Kletikan / Snack Asin Gurih",
+      "category": "Lain-lain",
+      "variants": [
+        "Reguler",
+        "Hemat (Paket B)"
+      ],
+      "unit_label": "pcs",
+      "price_per_unit": 1000,
+      "price_per_box": null,
+      "box_quantity": 1,
+      "shelf_life": "7–14 hari suhu ruang (kemasan tertutup)",
+      "min_order_po": 20,
+      "po_days": 3,
+      "is_available": true,
+      "is_snackbox_eligible": true,
+      "is_best_seller": false,
+      "tags": [
+        "asin",
+        "gurih",
+        "renyah",
+        "pelengkap",
+        "snack-box"
+      ],
+      "description": "Camilan kering asin gurih pelengkap Snack Box (tersedia porsi Rp500 pada Paket B dan Rp1.000 pada Paket C / Custom).",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/SNK-040.webp"
+    },
+    {
+      "item_id": "SBX-042",
+      "name": "Paket Snack Box 10k — Pilihan A",
+      "category": "Paket Snack Box",
+      "variants": [
+        "Roti Pisang / Kelapa / Blueberry / Coklat",
+        "Pastel / Tahu Bakso"
+      ],
+      "unit_label": "box",
+      "price_per_unit": 10000,
+      "price_per_box": 10000,
+      "box_quantity": 3,
+      "shelf_life": "1 hari suhu ruang (fresh untuk hari acara)",
+      "min_order_po": 20,
+      "po_days": 3,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "paket-10k",
+        "hemat",
+        "manis",
+        "gurih",
+        "arisan",
+        "pengajian",
+        "rapat"
+      ],
+      "description": "Paket Snack Box resmi Rp10.000 DimoDali Pilihan A: 1 Lemper (Rp2.500) + 1 Pastel atau Tahu Bakso (Rp2.500) + 1 Roti Manis Rp4.000 (pilihan rasa: pisang, kelapa, blueberry, atau coklat) + Dus Snack (Rp1.000)",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/SBX-042.webp",
+      "package_items": [
+        {
+          "name": "Lemper Ayam",
+          "qty": 1,
+          "price": 2500
+        },
+        {
+          "name": "Pastel atau Tahu Bakso",
+          "qty": 1,
+          "price": 2500
+        },
+        {
+          "name": "Roti Manis (pilihan: pisang / kelapa / blueberry / coklat)",
+          "qty": 1,
+          "price": 4000
+        },
+        {
+          "name": "Dus Snack",
+          "qty": 1,
+          "price": 1000
+        }
+      ]
+    },
+    {
+      "item_id": "SBX-043",
+      "name": "Paket Snack Box 10k — Pilihan B",
+      "category": "Paket Snack Box",
+      "variants": [
+        "Standar Pilihan B"
+      ],
+      "unit_label": "box",
+      "price_per_unit": 10000,
+      "price_per_box": 10000,
+      "box_quantity": 3,
+      "shelf_life": "1 hari suhu ruang (fresh untuk hari acara)",
+      "min_order_po": 20,
+      "po_days": 3,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "paket-10k",
+        "hemat",
+        "karipap",
+        "manis",
+        "gurih",
+        "arisan",
+        "rapat"
+      ],
+      "description": "Paket Snack Box resmi Rp10.000 DimoDali Pilihan B: 1 Roti Manis (Rp5.000) + 1 Karipap DimoDali (Rp3.500) + Kletikan (Rp500) + Dus Snack (Rp1.000)",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/SBX-043.webp",
+      "package_items": [
+        {
+          "name": "Roti Manis",
+          "qty": 1,
+          "price": 5000
+        },
+        {
+          "name": "Karipap DimoDali",
+          "qty": 1,
+          "price": 3500
+        },
+        {
+          "name": "Kletikan",
+          "qty": 1,
+          "price": 500
+        },
+        {
+          "name": "Dus Snack",
+          "qty": 1,
+          "price": 1000
+        }
+      ]
+    },
+    {
+      "item_id": "SBX-044",
+      "name": "Paket Snack Box 10k — Pilihan C",
+      "category": "Paket Snack Box",
+      "variants": [
+        "Standar Pilihan C"
+      ],
+      "unit_label": "box",
+      "price_per_unit": 10000,
+      "price_per_box": 10000,
+      "box_quantity": 4,
+      "shelf_life": "1 hari suhu ruang (fresh untuk hari acara)",
+      "min_order_po": 20,
+      "po_days": 3,
+      "is_available": true,
+      "is_snackbox_eligible": false,
+      "is_best_seller": false,
+      "tags": [
+        "paket-10k",
+        "hemat",
+        "kue-basah",
+        "gorengan",
+        "pengajian",
+        "rapat"
+      ],
+      "description": "Paket Snack Box resmi Rp10.000 DimoDali Pilihan C: 1 Lemper Ayam (Rp2.500) + 1 Kue Soes (Rp3.000) + 1 Pastel (Rp2.500) + Kletikan (Rp1.000) + Dus Snack (Rp1.000)",
+      "photo_drive_url": "",
+      "image_local_path": "/images/menu/SBX-044.webp",
+      "package_items": [
+        {
+          "name": "Lemper Ayam",
+          "qty": 1,
+          "price": 2500
+        },
+        {
+          "name": "Kue Soes",
+          "qty": 1,
+          "price": 3000
+        },
+        {
+          "name": "Pastel",
+          "qty": 1,
+          "price": 2500
+        },
+        {
+          "name": "Kletikan",
+          "qty": 1,
+          "price": 1000
+        },
+        {
+          "name": "Dus Snack",
+          "qty": 1,
+          "price": 1000
+        }
+      ]
+    }
+  ],
+  "order_rules": {
+    "general_po_rules": {
+      "standard_po_lead_time": "Minimal H-1 untuk Roti Besar / Box Hantaran / Eceran PO, dan minimal H-3 khusus pesanan Snack Box",
+      "dp_requirement": "Setiap pemesanan dengan total transaksi minimal Rp 1.000.000 wajib membayar uang muka (DP) sebesar 50%",
+      "order_channel": "Pelanggan memilih menu atau meracik paket di website lalu menekan tombol Pesan via WhatsApp untuk konfirmasi slot produksi dan pembayaran bersama Admin DimoDali"
+    },
+    "snack_box": {
+      "category_title": "Snack Box (Ukuran Kecil)",
+      "peruntukan": "Arisan, pengajian, rapat, seminar, serta acara formal maupun non-formal",
+      "isi_dan_kemasan": "Aneka snack ukuran kecil (kue basah, gorengan, roti manis, kletikan) dikemas dalam dus snack",
+      "box_packaging_fee": 1000,
+      "min_order": 20,
+      "po_deadline": "Minimal H-3 sebelum jadwal pengambilan acara",
+      "pricing_schemes": {
+        "standard_package": "Paket Standar mulai Rp 10.000/box (tersedia Pilihan A, Pilihan B, dan Pilihan C)",
+        "custom_package": "Sistem Custom (bebas memilih kombinasi roti manis, gorengan, kue basah, dan kletikan sesuai budget pembeli ditambah biaya dus snack Rp 1.000/box)"
+      },
+      "packages_10k": {
+        "Pilihan_A": [
+          "Lemper Ayam (Rp2.500)",
+          "Pastel atau Tahu Bakso (Rp2.500)",
+          "Roti Manis pilihan rasa: pisang / kelapa / blueberry / coklat (Rp4.000)",
+          "Dus Snack (Rp1.000)"
+        ],
+        "Pilihan_B": [
+          "Roti Manis (Rp5.000)",
+          "Karipap DimoDali (Rp3.500)",
+          "Kletikan (Rp500)",
+          "Dus Snack (Rp1.000)"
+        ],
+        "Pilihan_C": [
+          "Lemper Ayam (Rp2.500)",
+          "Kue Soes (Rp3.000)",
+          "Pastel (Rp2.500)",
+          "Kletikan (Rp1.000)",
+          "Dus Snack (Rp1.000)"
+        ]
+      }
+    },
+    "roti_besar_dan_box": {
+      "category_title": "Roti Besar / Box Hantaran",
+      "peruntukan": "Syukuran, oleh-oleh, ulang tahun, dan hantaran",
+      "isi_dan_kemasan": "Roti/kue ukuran besar (bolen pisang 1 box isi 10, donat 1 lusin isi 12, pizza 22 cm, marmer cake 16 cm/24 cm, ketan hitam lumer/panggang, fudgie brownies, brownies kukus, pandan mini 16 cm) atau box hantaran berisi roti manis aneka rasa (maksimal 10 pcs/box)",
+      "min_order": 1,
+      "min_order_notes": "Tidak ada minimal order (bisa pesan satuan mulai 1 item/box)",
+      "po_deadline": "Minimal H-1 sebelum jadwal pengambilan",
+      "pricing_scheme": "Mengikuti harga katalog produk atau kesepakatan kombinasi isi per box (maksimal 10 pcs)"
+    }
+  }
+}
