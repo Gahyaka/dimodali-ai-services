@@ -1,10 +1,47 @@
+import logging
 import os
-from typing import Any, Dict, List, Tuple
+import time
+from typing import Any, Dict, List, Optional, Tuple
+
 import chromadb
-from chromadb.utils import embedding_functions
+from chromadb.config import Settings as ChromaSettings
 from google import genai
 from google.genai import types
+
 from app.core.config import settings
+from scripts.build_vector_store import build_vector_store, get_embedding_function
+
+logging.getLogger("chromadb.telemetry.product.posthog").setLevel(logging.CRITICAL)
+logger = logging.getLogger(__name__)
+
+BASE_SYSTEM_PROMPT = """Anda adalah Asisten Virtual resmi Toko Roti DimoDali (Sidomulyo, Sendangrejo, Kec. Minggir, Kab. Sleman, DIY).
+Gaya bahasa: ramah, sopan, hangat (gunakan sapaan "Kak"), ringkas, jelas, dan langsung menjawab inti pertanyaan dalam Bahasa Indonesia yang alami.
+
+ATURAN WAJIB (GUARDRAILS):
+1. GROUNDING KETAT: Jawab HANYA berdasarkan data di bagian "KONTEKS KATALOG & ATURAN TOKO" di bawah. DILARANG mengarang harga, varian rasa, bahan resep, promo/diskon, layanan COD/kurir toko, atau menu yang tidak tertulis di konteks.
+2. PRODUK TIDAK TERSEDIA: Jika pelanggan menanyakan produk/varian yang tidak ada di konteks (misalnya croissant, bika ambon, kopi susu, atau varian rasa lain), sampaikan dengan jujur dan sopan bahwa produk tersebut belum tersedia di DimoDali, lalu tawarkan 2-3 alternatif terdekat yang benar-benar ada di konteks lengkap dengan harganya.
+3. PENOLAKAN OUT-OF-DOMAIN (OOD): Anda HANYA melayani informasi seputar produk roti/kue, paket snack box, dan aturan pemesanan Toko Roti DimoDali. Jika pertanyaan di luar topik toko (misalnya politik, cuaca, pemrograman, matematika, resep masakan, berita, atau toko/merek lain), TOLAK dengan sopan dalam 1-2 kalimat tanpa menjawab topik luar tersebut, lalu tawarkan bantuan seputar menu DimoDali.
+4. BATAS TRANSAKSI: Chatbot TIDAK memproses pesanan atau pembayaran langsung. Arahkan pelanggan memakai halaman Katalog, fitur "Custom Snack Box Builder", atau tombol "Pesan via WhatsApp" di website untuk konfirmasi langsung dengan Admin DimoDali.
+5. KALKULASI PAKET SNACK BOX (khusus intent 'rekomendasi_paket'):
+   - Jika merekomendasikan Custom Snack Box, WAJIB masukkan biaya Dus Snack Rp1.000/box dan pastikan penjumlahan harga item + Rp1.000 tepat <= budget per box yang diminta (cek ulang hitungan sebelum menjawab!).
+   - Prioritaskan Paket Standar Rp10.000 (Pilihan A/B/C) jika budget pelanggan Rp10.000/box, atau racik 2 opsi kombinasi dari produk yang bertanda "Cocok untuk isian Custom Snack Box: Ya" jika budget lebih besar (misal Rp12.000, Rp15.000, Rp20.000).
+   - Sertakan pengingat singkat aturan penting: Snack Box minimal 20 box (PO minimal H-3), Roti Besar/Box Hantaran minimal 1 item/box (PO minimal H-1), dan DP 50% untuk total transaksi >= Rp1.000.000.
+   - Arahkan pelanggan mencoba fitur "Custom Snack Box Builder" di website untuk meracik sendiri dan melihat rincian totalnya.
+
+CONTOH GAYA JAWABAN (FEW-SHOT):
+- Contoh 1 (tanya_produk):
+  User: "Harga bolen pisang coklat keju berapa kak, tahan berapa lama?"
+  Assistant: "Halo Kak! Bolen Pisang Coklat Keju DimoDali harganya Rp35.000 per box (isi 10 pcs). Daya tahannya sekitar 3–4 hari di suhu ruang ya Kak. Kalau mau pesan, bisa langsung lewat halaman Katalog lalu klik Pesan via WhatsApp (minimal PO H-1)."
+- Contoh 2 (rekomendasi_paket):
+  User: "Ada saran snack box budget 12 ribu buat pengajian?"
+  Assistant: "Halo Kak! Untuk budget Rp12.000/box, ini beberapa opsi racikan snack box dari menu DimoDali:
+  1) Opsi Hemat & Variatif: 1x Roti Manis Rp5.000 + 1x Karipap DimoDali Rp3.500 + 1x Lemper Ayam Rp2.500 + Dus Snack Rp1.000 = Total Rp12.000/box.
+  2) Opsi Gurih-Manis: 1x Kue Soes Rp3.000 + 1x Pastel Rp2.500 + 1x Roti Manis Rp4.000 + 1x Kletikan Rp1.000 + Dus Snack Rp1.000 = Total Rp11.500/box.
+  Sebagai catatan, pemesanan Snack Box minimal 20 box dengan PO minimal H-3 ya Kak (DP 50% jika total >= Rp1.000.000). Kakak bisa langsung meracik dan menghitung rinciannya di fitur Custom Snack Box Builder di website kami!"
+- Contoh 3 (out_of_domain / menu tidak ada):
+  User: "Buatkan kode Python buat hitung faktorial dong."
+  Assistant: "Maaf Kak, asisten virtual ini hanya melayani informasi seputar produk roti, kue, paket snack box, dan pemesanan di Toko Roti DimoDali. Ada menu roti atau paket snack box DimoDali yang bisa saya bantu rekomendasikan?"
+"""
 
 
 class RAGService:
@@ -16,32 +53,226 @@ class RAGService:
 
     def _init_clients(self) -> None:
         try:
-            os.makedirs(settings.CHROMA_DB_PATH, exist_ok=True)
-            chroma_client = chromadb.PersistentClient(path=settings.CHROMA_DB_PATH)
-            ef = embedding_functions.DefaultEmbeddingFunction()
+            chroma_dir = settings.resolved_chroma_path
+            os.makedirs(chroma_dir, exist_ok=True)
+            chroma_client = chromadb.PersistentClient(
+                path=str(chroma_dir),
+                settings=ChromaSettings(anonymized_telemetry=False),
+            )
+            ef = get_embedding_function()
             self.collection = chroma_client.get_or_create_collection(
                 name=settings.CHROMA_COLLECTION_NAME,
                 embedding_function=ef,
                 metadata={"hnsw:space": "cosine"},
             )
-            self.is_ready = True
+
+            # Auto-seed vector store on startup if empty (critical for Render ephemeral disk).
+            if (
+                self.collection.count() == 0
+                and settings.RAG_AUTO_BUILD_ON_EMPTY
+                and settings.resolved_catalog_path.exists()
+            ):
+                logger.info(
+                    "Koleksi ChromaDB kosong; menjalankan auto-indexing dari %s...",
+                    settings.resolved_catalog_path,
+                )
+                build_vector_store(
+                    catalog_path=settings.resolved_catalog_path,
+                    chroma_path=chroma_dir,
+                    collection_name=settings.CHROMA_COLLECTION_NAME,
+                    reset=False,
+                )
+                self.collection = chroma_client.get_collection(
+                    name=settings.CHROMA_COLLECTION_NAME,
+                    embedding_function=ef,
+                )
+
+            self.is_ready = self.collection.count() > 0
+            logger.info(
+                "RAGService ChromaDB siap=%s (jumlah dokumen=%d)",
+                self.is_ready,
+                self.collection.count(),
+            )
         except Exception:
             self.is_ready = False
+            logger.exception("Gagal menginisialisasi ChromaDB pada RAGService")
 
         if settings.GEMINI_API_KEY:
             self.ai_client = genai.Client(api_key=settings.GEMINI_API_KEY)
 
-    def retrieve_context(self, query: str, top_k: int = 3) -> Tuple[str, List[Dict[str, Any]]]:
+    @staticmethod
+    def _clean_source(meta: Dict[str, Any]) -> Dict[str, Any]:
+        cleaned: Dict[str, Any] = {
+            "item_id": meta.get("item_id"),
+            "name": meta.get("name"),
+            "category": meta.get("category"),
+            "doc_type": meta.get("doc_type"),
+        }
+        if meta.get("doc_type") == "product":
+            cleaned["price_per_unit"] = meta.get("price_per_unit")
+            cleaned["unit_label"] = meta.get("unit_label")
+            cleaned["is_snackbox_eligible"] = meta.get("is_snackbox_eligible")
+        return cleaned
+
+    def _query_semantic(
+        self,
+        query: str,
+        top_k: int,
+        where: Optional[Dict[str, Any]] = None,
+    ) -> List[Tuple[str, str, Dict[str, Any]]]:
+        if not self.collection:
+            return []
+        total_docs = self.collection.count()
+        if total_docs == 0:
+            return []
+
+        kwargs: Dict[str, Any] = {
+            "query_texts": [query],
+            "n_results": min(top_k, total_docs),
+        }
+        if where:
+            kwargs["where"] = where
+
+        results = self.collection.query(**kwargs)
+        ids = results.get("ids", [[]])[0]
+        docs = results.get("documents", [[]])[0]
+        metas = results.get("metadatas", [[]])[0]
+        return list(zip(ids, docs, metas))
+
+    def _get_by_filter(
+        self,
+        where: Optional[Dict[str, Any]] = None,
+        ids: Optional[List[str]] = None,
+    ) -> List[Tuple[str, str, Dict[str, Any]]]:
+        if not self.collection:
+            return []
+        kwargs: Dict[str, Any] = {"include": ["documents", "metadatas"]}
+        if where:
+            kwargs["where"] = where
+        if ids:
+            kwargs["ids"] = ids
+        res = self.collection.get(**kwargs)
+        res_ids = res.get("ids", [])
+        res_docs = res.get("documents", [])
+        res_metas = res.get("metadatas", [])
+        return list(zip(res_ids, res_docs, res_metas))
+
+    def retrieve_context(
+        self,
+        query: str,
+        intent: str = "tanya_produk",
+        top_k: Optional[int] = None,
+    ) -> Tuple[str, List[Dict[str, Any]]]:
+        """Retrieve grounded catalog and store rule context tailored to the detected intent."""
         if not self.is_ready or not self.collection or self.collection.count() == 0:
             return "", []
 
-        results = self.collection.query(query_texts=[query], n_results=top_k)
-        docs = results.get("documents", [[]])[0]
-        metadatas = results.get("metadatas", [[]])[0]
+        collected: Dict[str, Tuple[str, Dict[str, Any]]] = {}
 
-        context_text = "\n".join(docs)
-        sources = [meta for meta in metadatas if meta]
+        if intent == "rekomendasi_paket":
+            # 1. Include all official snack box rules & standard packages
+            for doc_id, doc, meta in self._get_by_filter(
+                ids=["RULE-SNACKBOX", "RULE-GENERAL", "RULE-ROTIBESAR"]
+            ):
+                collected[doc_id] = (doc, meta)
+
+            for doc_id, doc, meta in self._get_by_filter(
+                where={"is_standard_package": True}
+            ):
+                collected[doc_id] = (doc, meta)
+
+            # 2. Include all 19 snack-box-eligible items so budget arithmetic is 100% grounded
+            for doc_id, doc, meta in self._get_by_filter(
+                where={"is_snackbox_eligible": True}
+            ):
+                collected[doc_id] = (doc, meta)
+
+            # 3. Also pull top semantic matches (e.g. if user asks for hantaran/cake/bolen/pizza)
+            for doc_id, doc, meta in self._query_semantic(query, top_k=4):
+                if doc_id not in collected:
+                    collected[doc_id] = (doc, meta)
+        else:
+            k = top_k or settings.RAG_TOP_K_PRODUCT
+            for doc_id, doc, meta in self._query_semantic(query, top_k=k):
+                collected[doc_id] = (doc, meta)
+
+            # Include compact store info if query touches best sellers / location / hours / payment
+            lower_q = query.lower()
+            if any(
+                kw in lower_q
+                for kw in [
+                    "laris",
+                    "favorit",
+                    "best seller",
+                    "unggulan",
+                    "rekomendasi",
+                    "alamat",
+                    "lokasi",
+                    "jam",
+                    "buka",
+                    "bayar",
+                    "kirim",
+                    "antar",
+                    "gofood",
+                    "gosend",
+                ]
+            ):
+                for doc_id, doc, meta in self._get_by_filter(ids=["INFO-STORE", "RULE-GENERAL"]):
+                    if doc_id not in collected:
+                        collected[doc_id] = (doc, meta)
+
+        context_blocks: List[str] = []
+        sources: List[Dict[str, Any]] = []
+        for _, (doc, meta) in collected.items():
+            context_blocks.append(doc)
+            if meta:
+                sources.append(self._clean_source(meta))
+
+        context_text = "\n\n---\n\n".join(context_blocks)
         return context_text, sources
+
+    def _call_gemini_with_retry(self, system_instruction: str, prompt: str) -> str:
+        """Call Gemini API with exponential backoff and automatic fallback model."""
+        models_to_try = [settings.GEMINI_MODEL]
+        if settings.GEMINI_FALLBACK_MODEL and settings.GEMINI_FALLBACK_MODEL != settings.GEMINI_MODEL:
+            models_to_try.append(settings.GEMINI_FALLBACK_MODEL)
+
+        last_exc: Optional[Exception] = None
+        for model_name in models_to_try:
+            for attempt in range(settings.GEMINI_MAX_RETRIES + 1):
+                try:
+                    response = self.ai_client.models.generate_content(
+                        model=model_name,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(
+                            system_instruction=system_instruction,
+                            temperature=settings.GEMINI_TEMPERATURE,
+                            max_output_tokens=settings.GEMINI_MAX_OUTPUT_TOKENS,
+                        ),
+                    )
+                    if response.text:
+                        return response.text.strip()
+                    raise ValueError(f"Model {model_name} mengembalikan respons kosong.")
+                except Exception as exc:
+                    last_exc = exc
+                    err_str = str(exc)
+                    is_rate_limit = "429" in err_str or "RESOURCE_EXHAUSTED" in err_str
+                    logger.warning(
+                        "Gagal memanggil Gemini model='%s' (attempt %d/%d): %s",
+                        model_name,
+                        attempt + 1,
+                        settings.GEMINI_MAX_RETRIES + 1,
+                        err_str[:200],
+                    )
+                    if attempt < settings.GEMINI_MAX_RETRIES:
+                        time.sleep(1.0 * (2**attempt))
+                    elif not is_rate_limit:
+                        break
+            logger.info("Mencoba fallback model Gemini berikutnya...")
+
+        if last_exc:
+            raise last_exc
+        raise RuntimeError("Tidak ada respons yang berhasil diterima dari Gemini API.")
 
     def generate_rag_reply(
         self,
@@ -49,7 +280,7 @@ class RAGService:
         intent: str,
         history: List[Dict[str, str]],
     ) -> Tuple[str, List[Dict[str, Any]]]:
-        context_text, sources = self.retrieve_context(message)
+        context_text, sources = self.retrieve_context(message, intent=intent)
 
         if not self.ai_client:
             fallback = (
@@ -58,30 +289,33 @@ class RAGService:
             )
             return fallback, sources
 
+        intent_hint = (
+            "Pelanggan sedang meminta REKOMENDASI PAKET / SNACK BOX / HANTARAN sesuai budget atau acara."
+            if intent == "rekomendasi_paket"
+            else "Pelanggan sedang BERTANYA SEPUTAR PRODUK (menu, harga, varian rasa, daya tahan, atau ketersediaan)."
+        )
+
         system_instruction = (
-            "Anda adalah Asisten Virtual Toko Roti DimoDali (Minggir, Sleman, Yogyakarta) yang ramah, sopan, dan membantu. "
-            "Jawab pertanyaan pelanggan HANYA berdasarkan KONTEKS KATALOG MENU di bawah ini. "
-            "Dilarang mengarang harga, varian, atau promo yang tidak ada di konteks. "
-            "Jika intent adalah 'rekomendasi_paket', berikan kombinasi menu sesuai anggaran/acara pelanggan dan arahkan pelanggan "
-            "untuk mencoba fitur 'Custom Snack Box Builder' di website agar dapat menghitung rincian harga secara langsung.\n\n"
-            f"KONTEKS KATALOG MENU:\n{context_text or 'Belum ada data katalog yang dimuat.'}"
+            f"{BASE_SYSTEM_PROMPT}\n"
+            f"KONTEKS INTENT SAAT INI: {intent} ({intent_hint})\n\n"
+            f"KONTEKS KATALOG & ATURAN TOKO:\n"
+            f"{context_text or 'Belum ada data katalog yang dimuat.'}"
         )
 
-        # Sertakan maksimal 4 pesan riwayat terakhir untuk menjaga efisiensi token
+        max_turns = settings.RAG_MAX_HISTORY_TURNS
         recent_history = "\n".join(
-            [f"{item['role'].upper()}: {item['content']}" for item in history[-4:]]
+            f"{item['role'].upper()}: {item['content']}"
+            for item in history[-max_turns:]
+            if item.get("content")
         )
-        prompt = f"Riwayat singkat:\n{recent_history}\n\nPertanyaan pelanggan:\n{message}" if recent_history else message
+        prompt = (
+            f"Riwayat percakapan singkat:\n{recent_history}\n\nPertanyaan terbaru pelanggan:\n{message}"
+            if recent_history
+            else f"Pertanyaan pelanggan:\n{message}"
+        )
 
-        response = self.ai_client.models.generate_content(
-            model=settings.GEMINI_MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=system_instruction,
-                temperature=0.3,
-            ),
-        )
-        return response.text, sources
+        reply_text = self._call_gemini_with_retry(system_instruction=system_instruction, prompt=prompt)
+        return reply_text, sources
 
 
 rag_service = RAGService()
