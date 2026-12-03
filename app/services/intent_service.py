@@ -1,9 +1,9 @@
-import os
 import re
 import joblib
 import logging
 from app.core.config import settings
 from typing import Dict, Tuple
+from pathlib import Path
 
 
 INTENT_CLASSES = [
@@ -34,7 +34,9 @@ SLANGWORDS = {
 }
 
 AMBIGUOUS_INPUTS = {
-    "pesan", "roti", "mau", "beli",
+    "pesan", "roti", "mau",
+    "beli", "ada", "bisa",
+    "produk", "tanya", "info",
 }
 
 logger = logging.getLogger(__name__)
@@ -48,11 +50,14 @@ class IntentService:
         self._load_artifacts()
 
     def _load_artifacts(self) -> None:
-        vec_path = os.path.join(settings.MODEL_DIR, "tfidf_vectorizer.pkl")
-        clf_path = os.path.join(settings.MODEL_DIR, "intent_classifier.pkl")
+        base_dir = Path(__file__).resolve().parent.parent.parent
+
+        model_dir = (base_dir / settings.MODEL_DIR).resolve()
+        vec_path = model_dir / "tfidf_vectorizer.pkl"
+        clf_path = model_dir / "intent_classifier.pkl"
 
         try:
-            if os.path.exists(vec_path) and os.path.exists(clf_path):
+            if vec_path.exists() and clf_path.exists():
                 self.vectorizer = joblib.load(vec_path)
                 self.classifier = joblib.load(clf_path)
                 if set(self.classifier.classes_) != set(INTENT_CLASSES):
@@ -73,7 +78,8 @@ class IntentService:
         return bool(GREETING_PATTERN.match(text.strip()))
 
     def is_ambiguous(self, text: str) -> bool:
-        return self._preprocess(text) in AMBIGUOUS_INPUTS
+        clean = self._preprocess(text)
+        return not clean or clean in AMBIGUOUS_INPUTS
 
     def _preprocess(self, text: str) -> str:
         text = str(text).lower().strip()
@@ -95,8 +101,10 @@ class IntentService:
         classes = list(self.classifier.classes_)
         prob_map = {cls: float(p) for cls, p in zip(classes, probs)}
         best_intent = max(prob_map, key=prob_map.get)
+        confidence = prob_map[best_intent]
+        rounded_prob_map = {cls: round(p, 4) for cls, p in prob_map.items()}
 
-        return best_intent, prob_map[best_intent], prob_map
+        return best_intent, confidence, rounded_prob_map
 
 
 intent_service = IntentService()
