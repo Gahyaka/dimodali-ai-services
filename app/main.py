@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -40,7 +41,7 @@ async def validation_exception_handler(_: Request, exc: RequestValidationError):
         error=ErrorDetail(
             code="VALIDATION_ERROR",
             message="Request schema validation failed",
-            details=exc.errors(),
+            details=jsonable_encoder(exc.errors()),
         ),
     )
     return JSONResponse(

@@ -1,7 +1,15 @@
 from typing import Any, Dict, Generic, List, Literal, Optional, TypeVar
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 T = TypeVar("T")
+
+
+def _require_non_blank(value: str, label: str) -> str:
+    """Strip outer whitespace and reject blank-only strings."""
+    cleaned = value.strip()
+    if not cleaned:
+        raise ValueError(f"{label} tidak boleh kosong atau hanya berisi spasi.")
+    return cleaned
 
 
 # --- Standard Wrapper (Sesuai API Contract Bagian 3) ---
@@ -36,6 +44,11 @@ class HealthData(BaseModel):
 class IntentClassifyRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=500, description="Teks masukan pengguna")
 
+    @field_validator("text")
+    @classmethod
+    def validate_non_blank_text(cls, value: str) -> str:
+        return _require_non_blank(value, "Teks masukan")
+
 
 class IntentClassifyData(BaseModel):
     intent: str
@@ -53,6 +66,11 @@ class ChatRequest(BaseModel):
     session_id: str = Field(..., min_length=1, description="Identifier unik sesi obrolan")
     message: str = Field(..., min_length=1, max_length=1000, description="Pesan terbaru pengguna")
     history: List[ChatHistoryItem] = Field(default_factory=list)
+
+    @field_validator("message")
+    @classmethod
+    def validate_non_blank_message(cls, value: str) -> str:
+        return _require_non_blank(value, "Pesan")
 
 
 class ChatAction(BaseModel):
