@@ -37,6 +37,8 @@ AMBIGUOUS_INPUTS = {
     "pesan", "roti", "mau",
     "beli", "ada", "bisa",
     "produk", "tanya", "info",
+    "kue", "menu", "harga",
+    "snack", "paket", "po",
 }
 
 logger = logging.getLogger(__name__)
