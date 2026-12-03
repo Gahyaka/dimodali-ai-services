@@ -9,7 +9,7 @@ from app.schemas.chat_schema import ErrorDetail, ErrorResponse
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Microservice REST API (Intent Classification & RAG) untuk Toko Roti DimoDali — Tim A26-CS039",
+    description="Microservice REST API (Intent Classification, Sentiment Analysis & RAG) untuk Toko Roti DimoDali — Tim A26-CS039",
     version=settings.APP_VERSION,
 )
 

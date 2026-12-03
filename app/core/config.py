@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     RAG_AUTO_BUILD_ON_EMPTY: bool = True
 
     MODEL_DIR: str = "./app/models"
+    SENTIMENT_VECTORIZER_FILENAME: str = "sentiment_vectorizer.pkl"
+    SENTIMENT_CLASSIFIER_FILENAME: str = "sentiment_classifier.pkl"
 
     WHATSAPP_ADMIN_NUMBER: str = "6285235234052"
     ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:5000,http://localhost:5173"
@@ -46,6 +48,11 @@ class Settings(BaseSettings):
     @property
     def resolved_catalog_path(self) -> Path:
         path = Path(self.CATALOG_PATH)
+        return path if path.is_absolute() else (PROJECT_ROOT / path).resolve()
+
+    @property
+    def resolved_model_dir(self) -> Path:
+        path = Path(self.MODEL_DIR)
         return path if path.is_absolute() else (PROJECT_ROOT / path).resolve()
 
 
