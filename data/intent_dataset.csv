@@ -352,30 +352,30 @@ tolong buatin caption instagram keren buat acara seminar kampus dong,out_of_scop
 Kak boleh lihat daftar menu DimoDali?,tanya_produk,train
 Ada katalog produk yang bisa aku cek?,tanya_produk,train
 Di DimoDali jual jenis roti apa aja ya?,tanya_produk,train
-Selain roti ada jenis kue apa aja di sini?,tanya_produk,train
+Selain roti kalian jual kue tradisional apa aja kak?,tanya_produk,train
 Min minta list menu yang dijual dong,tanya_produk,train
 Bisa lihat daftar produk lengkap sama harganya?,tanya_produk,train
-Katalog kuenya ada di mana ya kak?,tanya_produk,train
-Untuk roti manis ada pilihan rasa apa saja?,tanya_produk,train
-Ada pilihan camilan gurih apa aja di DimoDali?,tanya_produk,train
+Min kalau bolen dibeli sore ini tahan berapa hari kalau disimpan di luar kulkas?,tanya_produk,train
+Di DimoDali jual lemper ayam dan kue basah satuan juga nggak?,tanya_produk,train
+Jajanan pasar yang tersedia satuan hari ini apa aja kak?,tanya_produk,train
 menu yg ready hari ini apa aja min,tanya_produk,train
 Produk best seller DimoDali apa ya?,tanya_produk,train
 Roti yang paling laris di sini yang mana?,tanya_produk,train
-Kue apa yang paling sering dibeli pelanggan?,tanya_produk,train
+"Aku belum pernah ke DimoDali, roti favorit pembeli biasanya yang mana?",tanya_produk,train
 Selain menu best seller ada varian lain apa aja?,tanya_produk,train
 boleh minta foto katalog menu terbaru kak,tanya_produk,train
 Harga HP Samsung A55 sekarang berapa?,out_of_scope,train
 Di sini jual charger laptop juga gak?,out_of_scope,train
 Brp harga tiket kereta Jogja ke Solo?,out_of_scope,train
 Ada yang jual helm anak ukuran kecil?,out_of_scope,train
-Harga ganti layar HP retak biasanya brp ya?,out_of_scope,train
-Min tau harga langganan Spotify keluarga per bulan?,out_of_scope,train
-Ada yang jual raket badminton bekas daerah Minggir gak?,out_of_scope,train
+Min harga HP bekas Google Pixel 7 kisaran brp?,out_of_scope,train
+Paket kuota buat streaming sebulan yang hemat ada apa aja min?,out_of_scope,train
+"Kurir ekspedisi salah antar paket sepatu saya, cara lapor ke ekspedisinya gimana?",out_of_scope,train
 Harga tambal gigi di puskesmas biasanya brp kak?,out_of_scope,train
 Kak jual pasir kucing ukuran 10 liter ga?,out_of_scope,train
 Brp biaya cetak foto ukuran 4R satu lembar?,out_of_scope,train
-Ada daftar harga kursus renang anak di Sleman?,out_of_scope,train
-Jual kabel HDMI yang 3 meter gak di sini?,out_of_scope,train
+Rekomendasi paket data roaming murah buat ke Malaysia seminggu apa ya?,out_of_scope,train
+"Saya mau komplain barang dari marketplace, paket tasnya ditandai sampai tapi belum saya terima.",out_of_scope,train
 Katalog jual beli sepeda lipat bekas cek di mana ya?,out_of_scope,train
 Menu apa saja yang dijual di kantin SMAN 1 Minggir?,out_of_scope,train
 Aplikasi apa yang paling laris buat edit video di HP?,out_of_scope,train
@@ -383,7 +383,7 @@ Buat anak-anak habis latihan futsal enaknya kombinasi snack apa yang bisa dimaka
 Buat piknik kelas enaknya pilih kue yang mana biar nggak gampang belepotan di tas?,rekomendasi_paket,train
 Mending bolen atau garlic bread buat teman nonton film rame-rame?,rekomendasi_paket,train
 Mau bawa kudapan buat kerja bakti pagi ada saran yang gampang dibagi per orang?,rekomendasi_paket,train
-Kak pilihkan isi kotak buat peserta lomba lukis yang tangannya sering kena cat,rekomendasi_paket,train
+Camilan buat arisan sore 15 orang enaknya pilih paket apa yang nggak terlalu manis?,rekomendasi_paket,train
 Buat suguhan habis donor darah ada saran kombinasi kue yang ringan?,rekomendasi_paket,train
 Buat tamu open house yang datang gantian enaknya pilih kudapan apa yang bisa disajikan sedikit-sedikit?,rekomendasi_paket,train
 Meja suguhan stand bazar kecil enaknya isi paket apa biar tiap orang gampang ambil?,rekomendasi_paket,train
