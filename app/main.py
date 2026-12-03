@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -8,7 +9,7 @@ from app.schemas.chat_schema import ErrorDetail, ErrorResponse
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Microservice REST API (Intent Classification & RAG) untuk Toko Roti DimoDali — Tim A26-CS039",
+    description="Microservice REST API (Intent Classification, Sentiment Analysis & RAG) untuk Toko Roti DimoDali — Tim A26-CS039",
     version=settings.APP_VERSION,
 )
 
@@ -40,7 +41,7 @@ async def validation_exception_handler(_: Request, exc: RequestValidationError):
         error=ErrorDetail(
             code="VALIDATION_ERROR",
             message="Request schema validation failed",
-            details=exc.errors(),
+            details=jsonable_encoder(exc.errors()),
         ),
     )
     return JSONResponse(

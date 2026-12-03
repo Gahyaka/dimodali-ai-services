@@ -1,5 +1,5 @@
 from typing import Any, Dict, Generic, List, Literal, Optional, TypeVar
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 T = TypeVar("T")
 
@@ -30,6 +30,7 @@ class HealthData(BaseModel):
     version: str
     rag_chroma_ready: bool
     intent_model_ready: bool
+    sentiment_model_ready: bool = False
 
 
 # --- Endpoint 2: Intent Classification ---
@@ -66,3 +67,28 @@ class ChatData(BaseModel):
     confidence: float
     sources: List[Dict[str, Any]] = Field(default_factory=list)
     action: Optional[ChatAction] = None
+
+
+# --- Endpoint 4: Sentiment Classification ---
+class SentimentClassifyRequest(BaseModel):
+    text: str = Field(
+        ...,
+        min_length=1,
+        max_length=1000,
+        description="Teks ulasan atau testimoni pelanggan",
+    )
+
+    @field_validator("text")
+    @classmethod
+    def validate_non_blank_text(cls, value: str) -> str:
+        """Strip whitespace and reject blank-only review strings."""
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Teks ulasan tidak boleh kosong atau hanya berisi spasi.")
+        return cleaned
+
+
+class SentimentClassifyData(BaseModel):
+    sentiment: Literal["positif", "negatif"]
+    confidence: float
+    probabilities: Dict[str, float]
