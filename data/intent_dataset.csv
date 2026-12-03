@@ -349,3 +349,103 @@ min cara daftar beasiswa kuliah semester 5 syaratnya apa aja?,out_of_scope,train
 Jual bahan kue kayak tepung terigu ragi sama margarin kiloan gak kak?,out_of_scope,train
 Bisa tukar uang pecahan kecil buat amplop lebaran gak di kasir toko?,out_of_scope,train
 tolong buatin caption instagram keren buat acara seminar kampus dong,out_of_scope,train
+Kak boleh lihat daftar menu DimoDali?,tanya_produk,train
+Ada katalog produk yang bisa aku cek?,tanya_produk,train
+Di DimoDali jual jenis roti apa aja ya?,tanya_produk,train
+Selain roti ada jenis kue apa aja di sini?,tanya_produk,train
+Min minta list menu yang dijual dong,tanya_produk,train
+Bisa lihat daftar produk lengkap sama harganya?,tanya_produk,train
+Katalog kuenya ada di mana ya kak?,tanya_produk,train
+Untuk roti manis ada pilihan rasa apa saja?,tanya_produk,train
+Ada pilihan camilan gurih apa aja di DimoDali?,tanya_produk,train
+menu yg ready hari ini apa aja min,tanya_produk,train
+Produk best seller DimoDali apa ya?,tanya_produk,train
+Roti yang paling laris di sini yang mana?,tanya_produk,train
+Kue apa yang paling sering dibeli pelanggan?,tanya_produk,train
+Selain menu best seller ada varian lain apa aja?,tanya_produk,train
+boleh minta foto katalog menu terbaru kak,tanya_produk,train
+Harga HP Samsung A55 sekarang berapa?,out_of_scope,train
+Di sini jual charger laptop juga gak?,out_of_scope,train
+Brp harga tiket kereta Jogja ke Solo?,out_of_scope,train
+Ada yang jual helm anak ukuran kecil?,out_of_scope,train
+Harga ganti layar HP retak biasanya brp ya?,out_of_scope,train
+Min tau harga langganan Spotify keluarga per bulan?,out_of_scope,train
+Ada yang jual raket badminton bekas daerah Minggir gak?,out_of_scope,train
+Harga tambal gigi di puskesmas biasanya brp kak?,out_of_scope,train
+Kak jual pasir kucing ukuran 10 liter ga?,out_of_scope,train
+Brp biaya cetak foto ukuran 4R satu lembar?,out_of_scope,train
+Ada daftar harga kursus renang anak di Sleman?,out_of_scope,train
+Jual kabel HDMI yang 3 meter gak di sini?,out_of_scope,train
+Katalog jual beli sepeda lipat bekas cek di mana ya?,out_of_scope,train
+Menu apa saja yang dijual di kantin SMAN 1 Minggir?,out_of_scope,train
+Aplikasi apa yang paling laris buat edit video di HP?,out_of_scope,train
+Buat anak-anak habis latihan futsal enaknya kombinasi snack apa yang bisa dimakan tanpa sendok?,rekomendasi_paket,train
+Buat piknik kelas enaknya pilih kue yang mana biar nggak gampang belepotan di tas?,rekomendasi_paket,train
+Mending bolen atau garlic bread buat teman nonton film rame-rame?,rekomendasi_paket,train
+Mau bawa kudapan buat kerja bakti pagi ada saran yang gampang dibagi per orang?,rekomendasi_paket,train
+Kak pilihkan isi kotak buat peserta lomba lukis yang tangannya sering kena cat,rekomendasi_paket,train
+Buat suguhan habis donor darah ada saran kombinasi kue yang ringan?,rekomendasi_paket,train
+Buat tamu open house yang datang gantian enaknya pilih kudapan apa yang bisa disajikan sedikit-sedikit?,rekomendasi_paket,train
+Meja suguhan stand bazar kecil enaknya isi paket apa biar tiap orang gampang ambil?,rekomendasi_paket,train
+Buat panitia shift malam mending pesan roti sosis atau pastel buat selingan?,rekomendasi_paket,train
+Budget total 90rb mau kasih bingkisan ke tiga mentor enaknya bagi jadi isi apa?,rekomendasi_paket,train
+Ada ide isi box buat suguhan workshop yang bisa dimakan satu tangan sambil berdiri?,rekomendasi_paket,train
+Aku mau bawa kue buat potluck yang lain udah bawa makanan manis enaknya pilih apa dari sini?,rekomendasi_paket,train
+Klo buat acara baca buku di perpustakaan snack apa yang bungkusnya ga berisik pas dibuka?,rekomendasi_paket,train
+Ada saran kombinasi buat dua kotak tester sebelum kami pilih snack buat acara kelulusan?,rekomendasi_paket,train
+Mau suguhan buat sesi foto keluarga enaknya pilih roti apa yang ga gampang ninggalin remah?,rekomendasi_paket,train
+Kalau pesanan masuk lewat WA apa saya dapat nomor pesanan buat ditunjukkan pas ambil?,aturan_pemesanan,train
+Kalau nomor WA yang dipakai pesan sudah tidak aktif gimana cara konfirmasi pengambilan?,aturan_pemesanan,train
+Bukti transfer harus dikirim sebagai screenshot atau cukup tulis nomor referensinya?,aturan_pemesanan,train
+Boleh bayar satu pesanan dari dua rekening berbeda gak kak?,aturan_pemesanan,train
+Kalau pembayaran buat beberapa pesanan ditransfer sekaligus admin perlu rincian apa?,aturan_pemesanan,train
+Satu nomor WA boleh bikin dua pesanan dengan nama pengambil yang berbeda?,aturan_pemesanan,train
+Kalau salah tulis nama pengambil di chat bisa koreksi tanpa bikin pesanan baru?,aturan_pemesanan,train
+Kalau pesan lewat WA setelah toko tutup kapan biasanya pesanan dikonfirmasi?,aturan_pemesanan,train
+Kalau ada pengalihan jalan depan toko pintu mana yang bisa dipakai untuk ambil pesanan?,aturan_pemesanan,train
+Ojol yang saya pesan sendiri harus tulis nama siapa di catatan pickup?,aturan_pemesanan,train
+Bisa minta nota dikirim PDF ke email bendahara setelah pesanan diambil?,aturan_pemesanan,train
+Apakah nama di nota bisa pakai nama organisasi walau yang pesan atas nama pribadi?,aturan_pemesanan,train
+Kalau pilih GoSend apakah saya yang booking sendiri atau toko bisa bantu pesan?,aturan_pemesanan,train
+Saya dapat dua ringkasan pesanan dari WA mana yang harus dikonfirmasi supaya ga tercatat dobel?,aturan_pemesanan,train
+Kalau datang lebih cepat dari jadwal apa bisa titip nomor HP dan dikabari pas pesanan siap?,aturan_pemesanan,train
+Di roti tawar yang saya potong tadi ada serpihan plastik kecil kak,keluhan,train
+Ada helai rambut nempel di bawah donat yang saya beli pagi ini,keluhan,train
+Karipapnya masih beku di tengah padahal bagian luarnya sudah matang,keluhan,train
+Glaze donatnya bau seperti sabun pas dimakan min,keluhan,train
+Label di dus bilang isinya roti keju tapi satu kotak ini ternyata roti abon,keluhan,train
+Tanggal kedaluwarsa di stiker udah lewat waktu rotinya saya terima,keluhan,train
+Nama acara di stiker dus salah cetak padahal ejaannya sudah saya kirim di WA,keluhan,train
+Min saya sudah bayar QRIS dan saldo kepotong tapi kasir minta bayar lagi,keluhan,train
+Saya cuma pesan 1 paket tapi pembayaran yang tercatat di nota malah dua kali,keluhan,train
+Saya datang sesuai jam yang disepakati tapi pintu toko masih terkunci dan tidak ada yang bisa dihubungi,keluhan,train
+Driver GoSend yang saya pesan sampai bolak balik karena dikasih nomor pesanan yang salah oleh toko,keluhan,train
+Kak dus pesanan saya diserahkan ke orang lain tanpa ngecek nomor pesanannya dulu,keluhan,train
+Lapisan mille crepes-nya terlepas semua waktu saya potong padahal dusnya utuh,keluhan,train
+Bagian tengah marmer cake yang saya beli masih berupa adonan basah,keluhan,train
+Roti sarikayanya bau asap menyengat padahal bagian luarnya kelihatan normal,keluhan,train
+Min hari ini ada jajanan pasar apa aja yang ready?,tanya_produk,train
+Di DimoDali jual kue basah satuan juga nggak?,tanya_produk,train
+Buat kue tradisional pilihannya ada apa aja kak?,tanya_produk,train
+Kue basahnya ada yang isinya kelapa atau gula merah nggak?,tanya_produk,train
+Jajanan pasar di etalase itu bisa dibeli campur atau dijual per jenis?,tanya_produk,train
+Kalori satu potong roti tawar biasa kira-kira berapa?,out_of_scope,train
+Berapa gram protein dan serat dalam 100 gram roti gandum pada umumnya?,out_of_scope,train
+Gimana cara hitung kalori satu loyang brownies buatan sendiri?,out_of_scope,train
+Boleh minta resep roti sobek yang bisa dibikin tanpa oven?,out_of_scope,train
+Cara bikin bolen pisang sendiri biar kulitnya berlapis gimana ya?,out_of_scope,train
+Buat 18 orang habis jalan sehat enaknya pesan paket apa yang gampang dibawa pulang?,rekomendasi_paket,train
+Dana 250 ribu buat konsumsi 20 relawan mending isi dua snack besar atau tiga snack kecil per kotak?,rekomendasi_paket,train
+Bisa bantu pilih dua kombinasi snack box buat pelatihan dua hari supaya isinya nggak sama?,rekomendasi_paket,train
+Buat suguhan di meja pendaftaran mending ambil donat mini atau potongan bolu biar tamu gampang ambil?,rekomendasi_paket,train
+Mau bawain bingkisan buat tiga guru ada saran isi kotak yang sama dengan total di bawah 120 ribu?,rekomendasi_paket,train
+Kalau pesan lewat WA saya bisa minta ringkasan pesanan dulu sebelum transfer?,aturan_pemesanan,train
+Kalau habis bayar DP mau nambah lima kotak perlu bikin pesanan baru nggak?,aturan_pemesanan,train
+Boleh ambil pesanan pakai nama kantor kalau di chat awal saya pakai nama pribadi?,aturan_pemesanan,train
+Kalau besok toko tutup lebih awal sampai jam berapa pesanan masih boleh diambil?,aturan_pemesanan,train
+Mau pesan buat Sabtu depan bisa booking jadwalnya dulu walau isi box baru diputuskan besok?,aturan_pemesanan,train
+Min jumlah kotaknya pas tapi dua dus ternyata kosong pas dibuka.,keluhan,train
+Roti krimnya ada rasa pahit aneh padahal baru aja saya ambil.,keluhan,train
+Saya minta semua kotak tanpa saus tapi yang saya terima malah sudah disiram saus.,keluhan,train
+Di chat admin bilang pelunasan sudah masuk tapi pas ambil pesanan saya masih ditagih.,keluhan,train
+Stiker di dus menutupi bagian nama pengambil jadi pesanan kami sempat kebawa rombongan lain.,keluhan,train
