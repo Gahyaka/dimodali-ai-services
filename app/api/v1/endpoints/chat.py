@@ -1,5 +1,6 @@
 from urllib.parse import quote
 from fastapi import APIRouter, Depends, HTTPException, status
+from app.api.v1.endpoints.intent import ensure_intent_model_ready
 from app.core.config import settings
 from app.core.security import verify_internal_api_key
 from app.schemas.chat_schema import ChatAction, ChatData, ChatRequest, StandardResponse
@@ -24,6 +25,88 @@ def _build_wa_redirect(prefill_text: str) -> ChatAction:
     return ChatAction(
         type="wa_redirect",
         url=f"https://wa.me/{settings.WHATSAPP_ADMIN_NUMBER}?text={encoded}",
+    )
+
+
+CLARIFICATION_REPLY = (
+    "Maaf Kak, pesan tersebut masih kurang jelas atau belum lengkap. "
+    "Mohon diulangi dengan pertanyaan yang lebih spesifik ya, misalnya:\n"
+    "• Menu & harga produk: \"Harga bolen pisang coklat keju berapa?\" atau \"Varian roti manis apa saja?\"\n"
+    "• Paket snack box: \"Rekomendasi paket snack box budget 10rb untuk pengajian\"\n"
+    "• Aturan pesan & PO: \"Jam buka toko dan minimal PO H-berapa?\""
+)
+
+_AMBIGUOUS_TOPIC_HINTS = {
+    "harga": (
+        "menanyakan harga satuan/box produk tertentu atau paket snack box "
+        "(contoh: \"Harga bolen pisang coklat keju berapa?\" atau \"Paket snack box mulai harga berapa?\")"
+    ),
+    "menu": (
+        "melihat daftar varian menu roti/kue atau menanyakan harga produk tertentu "
+        "(contoh: \"Varian bolen atau roti manis apa saja yang tersedia?\")"
+    ),
+    "produk": (
+        "menanyakan detail varian, harga, atau daya tahan produk DimoDali "
+        "(contoh: \"Varian donat apa saja dan tahan berapa hari?\")"
+    ),
+    "roti": (
+        "menanyakan pilihan rasa, harga, atau ketersediaan roti di DimoDali "
+        "(contoh: \"Roti manis ada rasa apa saja dan harganya berapa?\")"
+    ),
+    "kue": (
+        "menanyakan pilihan kue, karipap, bolen, atau jajanan basah DimoDali "
+        "(contoh: \"Pilihan jajanan basah dan kue di DimoDali apa saja?\")"
+    ),
+    "paket": (
+        "mencari rekomendasi paket snack box sesuai budget/acara "
+        "(contoh: \"Rekomendasi paket snack box budget 12 ribu untuk 30 orang\")"
+    ),
+    "snack": (
+        "mencari saran isian snack box atau ketentuan minimal pesanannya "
+        "(contoh: \"Minimal pesan snack box berapa box dan budget 10rb dapat apa?\")"
+    ),
+    "po": (
+        "menanyakan ketentuan Pre-Order (PO), DP, atau waktu pengambilan "
+        "(contoh: \"Minimal PO H-berapa dan ketentuan DP berapa persen?\")"
+    ),
+    "pesan": (
+        "menanyakan cara pemesanan produk/snack box atau ketentuan Pre-Order "
+        "(contoh: \"Cara pesan lewat WhatsApp dan minimal PO H-berapa?\")"
+    ),
+    "beli": (
+        "menanyakan cara pembelian langsung di toko maupun pemesanan lewat WhatsApp "
+        "(contoh: \"Bisa beli langsung di toko atau harus PO dulu?\")"
+    ),
+}
+
+
+def _build_ambiguous_reply(topic_key: str) -> str:
+    """Build a self-contained rephrase request for single-word or symbol-only inputs."""
+    hint = _AMBIGUOUS_TOPIC_HINTS.get(topic_key)
+    if hint:
+        return (
+            f"Maaf Kak, pesan tersebut masih kurang lengkap. Mohon diulangi dengan kalimat yang lebih jelas, "
+            f"misalnya apakah Kakak ingin {hint}?"
+        )
+    return CLARIFICATION_REPLY
+
+
+def _build_clarification_response(
+    detected_intent: str,
+    confidence: float,
+    reply: str = CLARIFICATION_REPLY,
+) -> StandardResponse[ChatData]:
+    """Build polite self-contained clarification payload without redirecting to WhatsApp."""
+    return StandardResponse(
+        status_code=200,
+        message="Chat response generated successfully",
+        data=ChatData(
+            reply=reply,
+            detected_intent=detected_intent,
+            confidence=confidence,
+            sources=[],
+            action=None,
+        ),
     )
 
 
@@ -54,27 +137,45 @@ async def chat_assistant(payload: ChatRequest):
             ),
         )
 
-    # 2. Klasifikasi 5 Intent
-    intent, confidence, _ = intent_service.predict(user_msg)
-
-    # 3. Confidence Threshold < 0.60 (Fallback Klarifikasi)
-    if confidence < 0.60:
+    # 2. Deteksi ucapan terima kasih (0 Token)
+    if intent_service.is_thank_you(user_msg):
         return StandardResponse(
             status_code=200,
             message="Chat response generated successfully",
             data=ChatData(
                 reply=(
-                    "Mohon maaf Kak, bisa diperjelas pertanyaan seputar menu roti, paket snack box, "
-                    "atau aturan pemesanan di DimoDali? Atau Kakak bisa langsung menghubungi admin WhatsApp kami."
+                    "Sama-sama Kak! Senang bisa membantu. "
+                    "Jika nanti ingin menanyakan menu roti, paket snack box, atau pemesanan di Toko Roti DimoDali lagi, "
+                    "silakan chat kapan saja ya!"
                 ),
-                detected_intent="low_confidence_fallback",
-                confidence=confidence,
+                detected_intent="thank_you",
+                confidence=1.0,
                 sources=[],
-                action=_build_wa_redirect("Halo Admin DimoDali, saya ingin bertanya seputar menu/pesanan."),
+                action=None,
             ),
         )
 
-    # 4. Downstream Intent Routing
+    # 3. Deteksi input tunggal ambigu / simbol saja (0 token, hindari false positive .pkl)
+    ambiguous_topic = intent_service.get_ambiguous_topic(user_msg)
+    if ambiguous_topic is not None:
+        return _build_clarification_response(
+            detected_intent="ambiguous_clarification",
+            confidence=0.0,
+            reply=_build_ambiguous_reply(ambiguous_topic),
+        )
+
+    # 4. Klasifikasi 5 Intent
+    ensure_intent_model_ready()
+    intent, confidence, _ = intent_service.predict(user_msg)
+
+    # 5. Confidence Threshold < 0.60 (Fallback Klarifikasi)
+    if confidence < 0.60:
+        return _build_clarification_response(
+            detected_intent="low_confidence_fallback",
+            confidence=confidence,
+        )
+
+    # 6. Downstream Intent Routing
     if intent == "aturan_pemesanan":
         return StandardResponse(
             status_code=200,
@@ -111,9 +212,10 @@ async def chat_assistant(payload: ChatRequest):
             message="Chat response generated successfully",
             data=ChatData(
                 reply=(
-                    "Maaf Kak, asisten virtual ini hanya melayani informasi seputar produk roti, "
-                    "paket snack box, dan pemesanan di Toko Roti DimoDali. "
-                    "Jika ada kebutuhan khusus lainnya, silakan hubungi Admin kami via WhatsApp."
+                    "Maaf Kak, saya tidak dapat menjawab pertanyaan tersebut karena asisten virtual ini "
+                    "hanya melayani informasi seputar produk roti, kue, paket snack box, dan pemesanan di Toko Roti DimoDali. "
+                    "Namun jika ada pertanyaan lebih lanjut seputar produk, pesanan khusus, atau UMKM Toko Roti DimoDali, "
+                    "silakan hubungi Admin kami lewat WhatsApp di bawah ya Kak."
                 ),
                 detected_intent=intent,
                 confidence=confidence,
@@ -122,7 +224,7 @@ async def chat_assistant(payload: ChatRequest):
             ),
         )
 
-    # 5. RAG Pipeline untuk intent 'tanya_produk' dan 'rekomendasi_paket'
+    # 7. RAG Pipeline untuk intent 'tanya_produk' dan 'rekomendasi_paket'
     try:
         history_dicts = [h.model_dump() for h in payload.history]
         reply_text, sources = rag_service.generate_rag_reply(
