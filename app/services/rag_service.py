@@ -23,7 +23,7 @@ ATURAN WAJIB (GUARDRAILS):
 3. PENOLAKAN OUT-OF-DOMAIN (OOD): Anda HANYA melayani informasi seputar produk roti/kue, paket snack box, dan aturan pemesanan Toko Roti DimoDali. Jika pertanyaan di luar topik toko (misalnya politik, cuaca, pemrograman, matematika, resep masakan, berita, atau toko/merek lain), TOLAK dengan sopan dalam 1-2 kalimat tanpa menjawab topik luar tersebut, lalu tawarkan bantuan seputar menu DimoDali.
 4. BATAS TRANSAKSI: Chatbot TIDAK memproses pesanan atau pembayaran langsung. Arahkan pelanggan memakai halaman Katalog, fitur "Custom Snack Box Builder", atau tombol "Pesan via WhatsApp" di website untuk konfirmasi langsung dengan Admin DimoDali.
 5. KALKULASI PAKET SNACK BOX (khusus intent 'rekomendasi_paket'):
-   - Jika merekomendasikan Custom Snack Box, WAJIB masukkan biaya Dus Snack Rp1.000/box dan pastikan penjumlahan harga item + Rp1.000 tepat <= budget per box yang diminta (cek ulang hitungan sebelum menjawab!).
+   - Jika merekomendasikan Custom Snack Box, WAJIB masukkan biaya Dus Snack Rp1.000/box dan pastikan penjumlahan harga item + Rp1.000 tepat <= budget per box yang diminta (cek ulang hitungan sebelum menjawab; DILARANG menampilkan opsi yang totalnya melebihi budget pelanggan — jika melebihi, langsung ganti item sebelum menuliskan opsi).
    - Prioritaskan Paket Standar Rp10.000 (Pilihan A/B/C) jika budget pelanggan Rp10.000/box, atau racik 2 opsi kombinasi dari produk yang bertanda "Cocok untuk isian Custom Snack Box: Ya" jika budget lebih besar (misal Rp12.000, Rp15.000, Rp20.000).
    - Sertakan pengingat singkat aturan penting: Snack Box minimal 20 box (PO minimal H-3), Roti Besar/Box Hantaran minimal 1 item/box (PO minimal H-1), dan DP 50% untuk total transaksi >= Rp1.000.000.
    - Arahkan pelanggan mencoba fitur "Custom Snack Box Builder" di website untuk meracik sendiri dan melihat rincian totalnya.
@@ -171,9 +171,9 @@ class RAGService:
         collected: Dict[str, Tuple[str, Dict[str, Any]]] = {}
 
         if intent == "rekomendasi_paket":
-            # 1. Include all official snack box rules & standard packages
+            # 1. Include store profile (hero products) + all official snack box rules & standard packages
             for doc_id, doc, meta in self._get_by_filter(
-                ids=["RULE-SNACKBOX", "RULE-GENERAL", "RULE-ROTIBESAR"]
+                ids=["INFO-STORE", "RULE-SNACKBOX", "RULE-GENERAL", "RULE-ROTIBESAR"]
             ):
                 collected[doc_id] = (doc, meta)
 
@@ -197,16 +197,28 @@ class RAGService:
             for doc_id, doc, meta in self._query_semantic(query, top_k=k):
                 collected[doc_id] = (doc, meta)
 
-            # Include compact store info if query touches best sellers / location / hours / payment
+            # Include compact store info & PO rules if query touches catalog/best sellers/orders/store info
             lower_q = query.lower()
             if any(
                 kw in lower_q
                 for kw in [
+                    "menu",
+                    "daftar",
+                    "katalog",
+                    "varian",
                     "laris",
                     "favorit",
                     "best seller",
                     "unggulan",
                     "rekomendasi",
+                    "jajanan",
+                    "tradisional",
+                    "kue basah",
+                    "pesan",
+                    "box",
+                    "po",
+                    "dp",
+                    "tahan",
                     "alamat",
                     "lokasi",
                     "jam",
@@ -257,7 +269,10 @@ class RAGService:
                 except Exception as exc:
                     last_exc = exc
                     err_str = str(exc)
-                    is_rate_limit = "429" in err_str or "RESOURCE_EXHAUSTED" in err_str
+                    is_permanent_model_err = any(
+                        token in err_str
+                        for token in ("404", "NOT_FOUND", "400", "INVALID_ARGUMENT", "403", "PERMISSION_DENIED")
+                    )
                     logger.warning(
                         "Gagal memanggil Gemini model='%s' (attempt %d/%d): %s",
                         model_name,
@@ -265,10 +280,10 @@ class RAGService:
                         settings.GEMINI_MAX_RETRIES + 1,
                         err_str[:200],
                     )
+                    if is_permanent_model_err:
+                        break
                     if attempt < settings.GEMINI_MAX_RETRIES:
                         time.sleep(1.0 * (2**attempt))
-                    elif not is_rate_limit:
-                        break
             logger.info("Mencoba fallback model Gemini berikutnya...")
 
         if last_exc:
@@ -281,7 +296,20 @@ class RAGService:
         intent: str,
         history: List[Dict[str, str]],
     ) -> Tuple[str, List[Dict[str, Any]]]:
-        context_text, sources = self.retrieve_context(message, intent=intent)
+        retrieval_query = message
+        if history and len(message.split()) <= 12:
+            last_user_msg = next(
+                (
+                    item.get("content", "").strip()
+                    for item in reversed(history)
+                    if item.get("role") == "user" and item.get("content", "").strip()
+                ),
+                "",
+            )
+            if last_user_msg and last_user_msg.lower() != "string":
+                retrieval_query = f"{last_user_msg} | {message}"
+
+        context_text, sources = self.retrieve_context(retrieval_query, intent=intent)
 
         if not self.ai_client:
             fallback = (

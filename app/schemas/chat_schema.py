@@ -60,13 +60,28 @@ class IntentClassifyData(BaseModel):
 # --- Endpoint 3: Chatbot RAG Assistant ---
 class ChatHistoryItem(BaseModel):
     role: Literal["user", "assistant"]
-    content: str
+    content: str = Field(..., min_length=1, max_length=2000)
 
 
 class ChatRequest(BaseModel):
-    session_id: str = Field(..., min_length=1, description="Identifier unik sesi obrolan")
+    session_id: str = Field(..., min_length=1, max_length=100, description="Identifier unik sesi obrolan")
     message: str = Field(..., min_length=1, max_length=1000, description="Pesan terbaru pengguna")
-    history: List[ChatHistoryItem] = Field(default_factory=list)
+    history: List[ChatHistoryItem] = Field(default_factory=list, max_length=20)
+
+    model_config = {
+        "json_schema_extra": {
+            "example": {
+                "session_id": "demo-01",
+                "message": "Ada varian menu apa saja yang dijual di DimoDali?",
+                "history": [],
+            }
+        }
+    }
+
+    @field_validator("session_id")
+    @classmethod
+    def validate_non_blank_session_id(cls, value: str) -> str:
+        return _require_non_blank(value, "Session ID")
 
     @field_validator("message")
     @classmethod
@@ -99,11 +114,7 @@ class SentimentClassifyRequest(BaseModel):
     @field_validator("text")
     @classmethod
     def validate_non_blank_text(cls, value: str) -> str:
-        """Strip whitespace and reject blank-only review strings."""
-        cleaned = value.strip()
-        if not cleaned:
-            raise ValueError("Teks ulasan tidak boleh kosong atau hanya berisi spasi.")
-        return cleaned
+        return _require_non_blank(value, "Teks ulasan")
 
 
 class SentimentClassifyData(BaseModel):

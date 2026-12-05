@@ -1,5 +1,4 @@
 import logging
-from pathlib import Path
 import re
 from typing import Dict, Optional, Tuple
 import joblib
@@ -17,15 +16,63 @@ INTENT_CLASSES = [
 GREETING_PATTERN = re.compile(
     r"^(halo+|hallo+|hai+|hi+|p+|permisi|assalamualaikum|assalamu'alaikum|"
     r"selamat\s+(pagi|siang|sore|malam)|pagi|siang|sore|malam)"
-    r"(?:\s+(?:kak|ka|min|admin|dimodali))?[\s!.,?]*$",
+    r"(?:\s+(?:kak|ka|min|admin|dimodali|bu|ibu|mbak|mba|mas))?[\s!.,?]*$",
     re.IGNORECASE,
 )
 
 THANK_YOU_PATTERN = re.compile(
     r"^(?:terima\s*kasih|terimakasih|makasih|makasi|tengkyu|thank\s*you|thanks|tq)"
-    r"(?:\s+(?:banyak|banget|bgt|ya|yah|sebelumnya|infonya|kak|ka|min|admin|dimodali))*[\s!.,?]*$",
+    r"(?:\s+(?:banyak|banget|bgt|ya|yah|sebelumnya|infonya|kak|ka|min|admin|dimodali|bu|ibu|mbak|mba|mas))*[\s!.,?]*$",
     re.IGNORECASE,
 )
+
+# Guard vocabularies for pure praise detection and explicit recommendation recovery
+_FOOD_PRAISE_WORDS = {
+    "enak", "lezat", "nikmat", "sedap", "nagih", "ketagihan",
+    "lembut", "empuk", "wuenak", "uenak", "endul", "yummy", "delicious",
+}
+_GENERAL_PRAISE_WORDS = {
+    "mantap", "mantul", "puas", "suka", "memuaskan", "recommended",
+    "rekomen", "rekomended", "juara", "terbaik", "bagus", "keren",
+    "fresh", "renyah", "lumer", "gurih", "wangi", "top",
+}
+_BAKERY_CONTEXT_WORDS = {
+    "roti", "rotinya", "kue", "kuenya", "bolen", "bolennya",
+    "karipap", "karipapnya", "donat", "donatnya", "pizza", "pizzanya",
+    "brownies", "cake", "soes", "pastel", "lemper", "risoles",
+    "snack", "snackbox", "dimodali", "pelayanan", "pelayanannya",
+    "admin", "adminnya", "toko", "tokonya", "rasa", "rasanya",
+    "tekstur", "teksturnya", "isian", "isiannya", "topping", "kemasan",
+    "pesanan", "pesanannya", "mille", "crepes", "marmer", "ketan",
+    "garlic", "piscok", "kletikan", "jajanan", "produk", "produknya",
+    "menu", "menunya", "paket", "paketnya", "box", "dus",
+}
+_REQUEST_OR_QUESTION_WORDS = {
+    "apa", "berapa", "gimana", "bagaimana", "dimana", "kapan", "mana",
+    "siapa", "kenapa", "mengapa", "rekomendasi", "rekomendasikan",
+    "saran", "sarankan", "pilihkan", "pilih", "pilihan", "budget",
+    "harga", "pesan", "beli", "po", "ready", "stok", "jual", "tahan",
+    "cara", "daftar", "katalog", "bisa", "ada", "mau", "cari", "butuh",
+    "tolong", "minta", "kasih", "info", "tanya", "syarat", "aturan",
+    "jadwal", "alamat", "lokasi", "buka", "tutup", "bayar", "uang",
+    "transfer", "qris", "ongkir", "gosend", "ambil", "kirim",
+    "resep", "kalori", "gizi", "enaknya", "bagusnya", "mending",
+}
+_NEGATION_OR_COMPLAINT_WORDS = {
+    "tidak", "tak", "bukan", "jangan", "belum", "kurang", "tapi",
+    "tetapi", "namun", "cuma", "cuman", "sayang", "sayangnya", "agak",
+    "kecewa", "komplain", "keluhan", "kendala", "masalah", "rusak",
+    "penyok", "gosong", "keras", "alot", "basi", "asam", "pahit",
+    "hambar", "asin", "bantat", "bau", "telat", "terlambat", "lama",
+    "salah", "kosong", "hilang", "tertukar", "nempel", "sobek",
+    "rambut", "plastik", "beku", "mentah", "lengket", "kering",
+    "mahal", "jelek", "parah", "buruk", "payah", "aneh", "bocor",
+    "hancur", "remuk", "gepeng", "kotor", "tumpah", "pecah",
+}
+_RECOMMENDATION_TRIGGER_WORDS = {
+    "rekomendasi", "rekomendasikan", "saran", "sarankan",
+    "pilihkan", "enaknya", "bagusnya", "mending",
+}
 
 SLANGWORDS = {
     "brp": "berapa", "hrg": "harga", "yg": "yang", "dgn": "dengan",
@@ -60,9 +107,7 @@ class IntentService:
         self._load_artifacts()
 
     def _load_artifacts(self) -> None:
-        base_dir = Path(__file__).resolve().parent.parent.parent
-
-        model_dir = (base_dir / settings.MODEL_DIR).resolve()
+        model_dir = settings.resolved_model_dir
         vec_path = model_dir / "tfidf_vectorizer.pkl"
         clf_path = model_dir / "intent_classifier.pkl"
 
@@ -90,6 +135,43 @@ class IntentService:
     def is_thank_you(self, text: str) -> bool:
         """Detect pure thank-you closing messages without calling LLM."""
         return bool(THANK_YOU_PATTERN.match(text.strip()))
+
+    def is_praise(self, text: str) -> bool:
+        """Detect pure positive customer praise/testimonials (0 token) so they are not misrouted to 'keluhan'."""
+        raw = text.strip()
+        if not raw or "?" in raw:
+            return False
+
+        clean = self._preprocess(raw)
+        words = clean.split()
+        if not words or len(words) > 20:
+            return False
+
+        word_set = set(words)
+        if word_set & _NEGATION_OR_COMPLAINT_WORDS:
+            return False
+        if word_set & _REQUEST_OR_QUESTION_WORDS:
+            return False
+
+        has_food_praise = bool(word_set & _FOOD_PRAISE_WORDS)
+        has_general_praise = bool(word_set & _GENERAL_PRAISE_WORDS)
+        has_bakery_ctx = bool(word_set & _BAKERY_CONTEXT_WORDS)
+
+        if has_food_praise and (has_bakery_ctx or len(words) <= 5):
+            return True
+        if has_general_praise and has_bakery_ctx:
+            return True
+        return False
+
+    def is_explicit_recommendation_request(self, text: str) -> bool:
+        """Detect explicit positive recommendation requests about DimoDali bakery items."""
+        clean = self._preprocess(text)
+        words = set(clean.split())
+        if not words:
+            return False
+        if words & _NEGATION_OR_COMPLAINT_WORDS:
+            return False
+        return bool(words & _RECOMMENDATION_TRIGGER_WORDS) and bool(words & _BAKERY_CONTEXT_WORDS)
 
     def get_ambiguous_topic(self, text: str) -> Optional[str]:
         """Return normalized ambiguous word (or '' if blank after cleaning), else None."""

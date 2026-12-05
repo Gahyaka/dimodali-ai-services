@@ -11,12 +11,14 @@ router = APIRouter()
 
 STATIC_FAQ_ATURAN_PO = (
     "Berikut ketentuan pemesanan di Toko Roti DimoDali Kak:\n"
-    "• Lokasi Toko: Sidomulyo, Sendangrejo, Kec. Minggir, Kab. Sleman, DIY.\n"
-    "• Jam Operasional: Setiap hari pukul 07.00 – 19.00 WIB.\n"
-    "• Aturan Pre-Order (PO): Minimal pemesanan H-1 sebelum jadwal pengambilan, "
-    "dengan uang muka (DP) 50% untuk konfirmasi produksi.\n"
-    "• Pembayaran: Tunai di toko, QRIS, atau transfer bank.\n"
-    "Silakan pilih menu di katalog atau racik paket di Custom Snack Box Builder ya Kak!"
+    "• Lokasi Toko: Sidomulyo, Sendangrejo, Kec. Minggir, Kab. Sleman, DIY (saat ini hanya 1 lokasi, belum ada cabang).\n"
+    "• Jam Operasional: Setiap hari (Senin – Minggu) pukul 07.00 – 19.00 WIB.\n"
+    "• Aturan Pre-Order (PO):\n"
+    "  - Snack Box: Minimal pemesanan 20 box, PO minimal H-3 sebelum jadwal pengambilan (Paket Standar mulai Rp10.000/box atau Custom + Dus Rp1.000/box).\n"
+    "  - Roti Besar / Box Hantaran: Tanpa minimal order (mulai 1 item/box), PO minimal H-1 sebelum jadwal pengambilan.\n"
+    "• Ketentuan DP: Wajib uang muka (DP) 50% khusus total transaksi >= Rp1.000.000.\n"
+    "• Pembayaran & Pengambilan: Tunai di toko, QRIS, atau transfer bank. Pengambilan lewat Self Pick-Up di toko atau kurir instan (GoSend/GrabExpress) dipesan mandiri.\n"
+    "Silakan pilih menu di katalog atau racik paket di Custom Snack Box Builder, lalu klik Pesan via WhatsApp untuk konfirmasi dengan Admin ya Kak!"
 )
 
 
@@ -128,7 +130,7 @@ async def chat_assistant(payload: ChatRequest):
                 reply=(
                     "Halo! Selamat datang di Toko Roti DimoDali. "
                     "Ada yang bisa kami bantu seputar varian roti manis, bolen pisang, "
-                    "pizza mini, atau paket snack box hari ini?"
+                    "karipap, pizza, atau paket snack box hari ini?"
                 ),
                 detected_intent="greeting",
                 confidence=1.0,
@@ -137,7 +139,7 @@ async def chat_assistant(payload: ChatRequest):
             ),
         )
 
-    # 2. Deteksi ucapan terima kasih (0 Token)
+    # 2. Deteksi ucapan terima kasih atau pujian/testimoni positif murni (0 Token)
     if intent_service.is_thank_you(user_msg):
         return StandardResponse(
             status_code=200,
@@ -147,6 +149,23 @@ async def chat_assistant(payload: ChatRequest):
                     "Sama-sama Kak! Senang bisa membantu. "
                     "Jika nanti ingin menanyakan menu roti, paket snack box, atau pemesanan di Toko Roti DimoDali lagi, "
                     "silakan chat kapan saja ya!"
+                ),
+                detected_intent="thank_you",
+                confidence=1.0,
+                sources=[],
+                action=None,
+            ),
+        )
+
+    if intent_service.is_praise(user_msg):
+        return StandardResponse(
+            status_code=200,
+            message="Chat response generated successfully",
+            data=ChatData(
+                reply=(
+                    "Terima kasih banyak atas pujiannya Kak! Senang sekali mendengar produk DimoDali cocok di lidah Kakak. "
+                    "Kalau berkenan, Kakak juga bisa membagikan ulasannya di halaman Testimoni website kami. "
+                    "Ada menu roti atau paket snack box lain yang ingin ditanyakan hari ini?"
                 ),
                 detected_intent="thank_you",
                 confidence=1.0,
@@ -166,14 +185,33 @@ async def chat_assistant(payload: ChatRequest):
 
     # 4. Klasifikasi 5 Intent
     ensure_intent_model_ready()
-    intent, confidence, _ = intent_service.predict(user_msg)
+    intent, confidence, probabilities = intent_service.predict(user_msg)
 
-    # 5. Confidence Threshold < 0.60 (Fallback Klarifikasi)
+    # 5. Confidence Threshold < 0.60 dengan recovery terbatas untuk split intent RAG
     if confidence < 0.60:
-        return _build_clarification_response(
-            detected_intent="low_confidence_fallback",
-            confidence=confidence,
-        )
+        oos_prob = probabilities.get("out_of_scope", 0.0)
+        rag_prob_sum = probabilities.get("tanya_produk", 0.0) + probabilities.get("rekomendasi_paket", 0.0)
+        product_order_sum = probabilities.get("tanya_produk", 0.0) + probabilities.get("aturan_pemesanan", 0.0)
+
+        recovered_intent = None
+        if intent in {"tanya_produk", "rekomendasi_paket"} and rag_prob_sum >= 0.70 and oos_prob < 0.20:
+            recovered_intent = intent
+        elif intent == "tanya_produk" and product_order_sum >= 0.80 and oos_prob < 0.15:
+            recovered_intent = "tanya_produk"
+        elif (
+            intent in {"tanya_produk", "rekomendasi_paket"}
+            and confidence >= 0.50
+            and oos_prob < 0.15
+            and intent_service.is_explicit_recommendation_request(user_msg)
+        ):
+            recovered_intent = "rekomendasi_paket"
+
+        if recovered_intent is None:
+            return _build_clarification_response(
+                detected_intent="low_confidence_fallback",
+                confidence=confidence,
+            )
+        intent = recovered_intent
 
     # 6. Downstream Intent Routing
     if intent == "aturan_pemesanan":
