@@ -1,6 +1,6 @@
 # 🥐 Toko Roti DimoDali — Next-Gen AI Microservice (`dimodali-ai-services`)
 
-> **Microservice REST API** mandiri berbasis **FastAPI** untuk mendukung sistem rekomendasi menu, klasifikasi intent obrolan, dan arsitektur *Retrieval-Augmented Generation* (RAG) pada aplikasi web katalog interaktif Toko Roti DimoDali.
+> **Microservice REST API** mandiri berbasis **FastAPI** untuk mendukung sistem rekomendasi menu, klasifikasi intent obrolan, analisis sentimen ulasan pelanggan, dan arsitektur *Retrieval-Augmented Generation* (RAG) pada aplikasi web katalog interaktif Toko Roti DimoDali.
 
 ---
 
@@ -8,9 +8,10 @@
 Repositori ini dikembangkan menggunakan arsitektur *decoupled* yang terisolasi dari *backend* utama (Express.js) guna memisahkan logika komputasi AI secara efisien:
 * **Framework API:** `FastAPI` + `Uvicorn` (Asynchronous ASGI Server).
 * **Validasi Skema:** `Pydantic v2` dengan penanganan error terstandar ala **RFC 7807**.
-* **Generative AI & LLM:** Google Gen AI SDK (`google-genai`) menggunakan model **`gemini-3.5-flash-lite`**.
-* **Vector Database:** `ChromaDB` (Persistent Client) untuk pencarian semantik basis pengetahuan menu.
-* **Intent Classification:** `Scikit-Learn` (TF-IDF Vectorizer + Classifier lokal) dengan efisiensi sapaan berbasis *regex* (0 token).
+* **Generative AI & LLM:** Google Gen AI SDK (`google-genai`) menggunakan model **`gemini-3.5-flash-lite`** (fallback **`gemini-2.5-flash-lite`**) dan embedding **`gemini-embedding-001`**.
+* **Vector Database:** `ChromaDB` (Persistent Client, 47 dokumen terindeks dari `menu_catalog.json` v1.2) dengan auto-indexing saat startup.
+* **Intent Classification:** `Scikit-Learn` (`FeatureUnion` TF-IDF Word + Char + `CalibratedClassifierCV(LinearSVC)`) dilengkapi pre-filter regex 0-token (`greeting`, `thank_you`, pujian murni, dan input ambigu).
+* **Sentiment Analysis:** Kerangka endpoint `POST /api/v1/sentiment/classify` siap pakai dengan fallback aman `HTTP 503` sebelum artefak model sentimen dimuat.
 
 ---
 
@@ -24,26 +25,28 @@ dimodali-ai-services/
 │   │       ├── endpoints/
 │   │       │   ├── chat.py          # Endpoint POST /api/v1/chat (RAG + Intent Routing)
 │   │       │   ├── health.py        # Endpoint GET /api/v1/health (Diagnostics)
-│   │       │   └── intent.py        # Endpoint POST /api/v1/intent/classify
+│   │       │   ├── intent.py        # Endpoint POST /api/v1/intent/classify
+│   │       │   └── sentiment.py     # Endpoint POST /api/v1/sentiment/classify
 │   │       └── router.py            # Central API Router v1
 │   ├── core/
 │   │   ├── config.py                # Konfigurasi Pydantic Settings & ENV
-│   │   └── security.py              # Middleware validasi X-Internal-API-Key
+│   │   └── security.py              # Middleware validasi X-Internal-API-Key (constant-time)
 │   ├── models/
-│   │   ├── intent_classifier.pkl    # Bobot model Scikit-Learn terlatih
-│   │   └── tfidf_vectorizer.pkl     # TF-IDF Vectorizer terlatih
+│   │   ├── intent_classifier.pkl    # Bobot model Calibrated LinearSVC terlatih
+│   │   └── tfidf_vectorizer.pkl     # FeatureUnion TF-IDF Vectorizer terlatih
 │   ├── schemas/
 │   │   └── chat_schema.py           # Skema Request/Response DTO Pydantic & RFC 7807 Wrapper
 │   └── services/
-│   │   ├── intent_service.py        # Logika pre-filtering regex & klasifikasi intent
-│   │   └── rag_service.py           # Orchestrator ChromaDB + Google Gen AI SDK
+│       ├── intent_service.py        # Logika pre-filtering regex & klasifikasi 5 intent
+│       ├── rag_service.py           # Orchestrator ChromaDB + Google Gen AI SDK + Guardrails
+│       └── sentiment_service.py     # Loader & inferensi analisis sentimen ulasan
 │   └── main.py                      # Entry point FastAPI, CORS Middleware, & Global Handlers
 ├── data/
-│   ├── menu_catalog.json            # Kamus data menu tervalidasi UMKM
-│   └── intent_dataset.csv           # Dataset latih 5 kelas intent
+│   ├── menu_catalog.json            # Kamus data menu tervalidasi UMKM (v1.2, 43 produk)
+│   └── intent_dataset.csv           # Dataset latih 5 kelas intent seimbang (450 baris)
 ├── scripts/
-│   ├── build_vector_store.py        # Skrip indexing dokumen ke ChromaDB
-│   └── train_intent_model.py        # Skrip training model Scikit-Learn & evaluasi metrik
+│   ├── build_vector_store.py        # Skrip indexing 47 dokumen katalog & aturan ke ChromaDB
+│   └── train_intent_model.ipynb     # Notebook training, tuning, & evaluasi 6 model intent
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -103,16 +106,25 @@ Buka peramban dan kunjungi: [http://localhost:8000/docs](http://localhost:8000/d
 
 | Endpoint | Method | Autentikasi | Deskripsi Singkat |
 | --- | --- | --- | --- |
-| `/api/v1/health` | `GET` | Publik | Pemeriksaan status kesiapan service dan ChromaDB.|
-| `/api/v1/intent/classify` | `POST` | Wajib (`X-Internal-API-Key`) | Memetakan teks ke 5 kelas intent (`tanya_produk`, `rekomendasi_paket`, `aturan_pemesanan`, `keluhan`, `out_of_scope`).|
-| `/api/v1/chat` | `POST` | Wajib (`X-Internal-API-Key`) | Alur percakapan RAG penuh dengan optimasi token, *guardrails*, dan aksi `wa_redirect`.|
+| `/api/v1/health` | `GET` | Publik | Pemeriksaan status kesiapan service, ChromaDB, model intent, dan model sentimen. |
+| `/api/v1/intent/classify` | `POST` | Wajib (`X-Internal-API-Key`) | Memetakan teks ke 5 kelas intent (`tanya_produk`, `rekomendasi_paket`, `aturan_pemesanan`, `keluhan`, `out_of_scope`). |
+| `/api/v1/chat` | `POST` | Wajib (`X-Internal-API-Key`) | Alur percakapan RAG penuh dengan pre-filter 0-token, split-intent recovery, 6 lapis *guardrails*, dan aksi `wa_redirect`. |
+| `/api/v1/sentiment/classify` | `POST` | Wajib (`X-Internal-API-Key`) | Klasifikasi sentimen ulasan pelanggan (`positif` / `negatif`); mengembalikan `503` secara aman sebelum `.pkl` sentimen tersedia. |
 
 ---
 
 ## 📊 Evaluasi Model & Eksperimen *(Wajib Main Quest)*
 
-*(Tabel perbandingan metrik evaluasi model Scikit-Learn akan diperbarui setelah skrip `train_intent_model.py` dieksekusi bersama dataset dari tim Data Science).*
+Dievaluasi melalui `scripts/train_intent_model.ipynb` pada **450 baris** `data/intent_dataset.csv` (seimbang 90 baris/kelas: 80 `train`, 5 `val`, 5 `test`; `scikit-learn==1.6.1`, `joblib==1.4.2`):
 
-```
+| Model | Train F1 | 5-Fold CV F1 | Val Acc | Val Macro F1 | Val Conf >= 0.60 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| MNB Baseline | 0.9851 | 0.7878 | 92.00% | 0.9222 | 3/25 |
+| LogReg Baseline | 0.9900 | 0.8400 | 88.00% | 0.8796 | 3/25 |
+| SVC Baseline | 1.0000 | 0.8485 | 92.00% | 0.9192 | 18/25 |
+| MNB + FeatureUnion (Tuned) | 0.9825 | 0.8198 | 96.00% | 0.9596 | 21/25 |
+| LogReg + FeatureUnion (Tuned) | 1.0000 | 0.8423 | 92.00% | 0.9192 | 12/25 |
+| **SVC + FeatureUnion (Tuned) *(Terpilih)*** | **0.9975** | **0.8475** | **88.00%** | **0.8792** | **21/25** |
 
-```
+- **Alasan Pemilihan (`SVC + FeatureUnion (Tuned)`):** Unggul pada `5-Fold CV F1` (`0.8475` vs MNB `0.8198`), tidak *overconfident* pada pertanyaan luar domain (`0` salah lolos pada 10 uji OOS dibanding MNB yang meloloskan `1` salah), dan **10/10** benar + lolos pada uji chat pendek & slang WA.
+- **Evaluasi Test Set (`X_test`, 25 sampel):** Accuracy **`92.00%`**, Macro F1 **`0.9192`** (`0` kesalahan yang lolos ambang confidence `>= 0.60`).
