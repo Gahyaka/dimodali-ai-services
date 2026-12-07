@@ -7,15 +7,12 @@ from typing import Any, Dict, Literal, Optional, Tuple
 import joblib
 
 from app.core.config import settings
+from app.services.sentiment_features import preprocess_sentiment_text
 
 logger = logging.getLogger(__name__)
 
 SentimentLabel = Literal["positif", "negatif"]
 SENTIMENT_CLASSES: Tuple[SentimentLabel, ...] = ("positif", "negatif")
-
-_URL_PATTERN = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
-_NON_ALNUM_PATTERN = re.compile(r"[^a-z0-9\s]")
-_WHITESPACE_PATTERN = re.compile(r"\s+")
 
 _LABEL_ALIASES: Dict[str, SentimentLabel] = {
     "positif": "positif",
@@ -27,13 +24,6 @@ _LABEL_ALIASES: Dict[str, SentimentLabel] = {
     "neg": "negatif",
     "0": "negatif",
 }
-
-
-def preprocess_sentiment_text(text: str) -> str:
-    """Normalize Indonesian customer review text for TF-IDF sentiment inference."""
-    normalized = _URL_PATTERN.sub(" ", text.lower().strip())
-    normalized = _NON_ALNUM_PATTERN.sub(" ", normalized)
-    return _WHITESPACE_PATTERN.sub(" ", normalized).strip()
 
 
 def normalize_sentiment_label(raw_label: Any) -> SentimentLabel:
