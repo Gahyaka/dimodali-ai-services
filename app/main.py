@@ -67,4 +67,15 @@ async def unhandled_exception_handler(_: Request, exc: Exception):
     )
 
 
+@app.get("/", tags=["Root"])
+def read_root():
+    return {
+        "service": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "status": "UP",
+        "health": "/api/v1/health",
+        "docs": "/docs",
+    }
+
+
 app.include_router(api_router, prefix="/api/v1")
