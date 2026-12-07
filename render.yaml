@@ -2,7 +2,7 @@ services:
   - type: web
     name: dimodali-ai-service
     runtime: python
-    region: singapore
+    region: oregon
     plan: free
     branch: main
     buildCommand: pip install --upgrade pip && pip install -r requirements.txt

@@ -67,7 +67,7 @@ async def unhandled_exception_handler(_: Request, exc: Exception):
     )
 
 
-@app.get("/", tags=["Root"])
+@app.api_route("/", methods=["GET", "HEAD"], tags=["Root"])
 def read_root():
     return {
         "service": settings.APP_NAME,
