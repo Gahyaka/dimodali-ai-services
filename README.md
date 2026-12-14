@@ -124,15 +124,15 @@ Dievaluasi melalui `scripts/train_intent_model.ipynb` pada **450 baris** `data/i
 
 | Model | Train F1 | 5-Fold CV F1 | Val Acc | Val Macro F1 | Val Conf >= 0.60 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| MNB Baseline | 0.9851 | 0.7878 | 92.00% | 0.9222 | 3/25 |
-| LogReg Baseline | 0.9900 | 0.8400 | 88.00% | 0.8796 | 3/25 |
-| SVC Baseline | 1.0000 | 0.8485 | 92.00% | 0.9192 | 18/25 |
-| MNB + FeatureUnion (Tuned) | 0.9825 | 0.8198 | 96.00% | 0.9596 | 21/25 |
-| LogReg + FeatureUnion (Tuned) | 1.0000 | 0.8423 | 92.00% | 0.9192 | 12/25 |
-| **SVC + FeatureUnion (Tuned) *(Terpilih)*** | **0.9975** | **0.8475** | **88.00%** | **0.8792** | **21/25** |
+| MNB Baseline | 0.9851 | 0.7878 | 0.9200 | 0.9222 | 3/25 |
+| LogReg Baseline | 0.9900 | 0.8400 | 0.8800 | 0.8796 | 3/25 |
+| SVC Baseline | 1.0000 | 0.8485 | 0.9200 | 0.9192 | 18/25 |
+| MNB + FeatureUnion (Tuned) | 0.9825 | 0.8198 | 0.9600 | 0.9596 | 21/25 |
+| LogReg + FeatureUnion (Tuned) | 1.0000 | 0.8423 | 0.9200 | 0.9192 | 12/25 |
+| **SVC + FeatureUnion (Tuned) *(Terpilih)*** | **0.9975** | **0.8475** | **0.8800** | **0.8792** | **21/25** |
 
 - **Alasan Pemilihan (`SVC + FeatureUnion (Tuned)`):** Unggul pada `5-Fold CV F1` (`0.8475` vs MNB `0.8198`), tidak *overconfident* pada pertanyaan luar domain (`0` salah lolos pada 10 uji OOS dibanding MNB yang meloloskan `1` salah), dan **10/10** benar + lolos pada uji chat pendek & slang WA.
-- **Evaluasi Test Set (`X_test`, 25 sampel):** Accuracy **`92.00%`**, Macro F1 **`0.9192`** (`0` kesalahan yang lolos ambang confidence `>= 0.60`).
+- **Evaluasi Test Set (`X_test`, 25 sampel):** Accuracy **`0.9200`**, Macro F1 **`0.9192`** (`0` kesalahan yang lolos ambang confidence `>= 0.60`).
 
 ### Model Tambahan: Analisis Sentimen Ulasan Pelanggan *(Side Quest)*
 
@@ -140,9 +140,9 @@ Dievaluasi melalui `scripts/train_sentiment_model.ipynb` pada **700 baris** `dat
 
 | Konfigurasi Model | 5-Fold CV Macro-F1 (`X_dev`, 560) | 5-Fold CV Akurasi (`X_dev`, 560) | Hold-out Test (`140`) |
 | :--- | :---: | :---: | :---: |
-| Baseline (`TF-IDF 1–2 gram + LogisticRegression`) | 79.09% | 79.11% | — |
-| **`FeatureUnion` (`TF-IDF` + 4 Fitur Kamus Negasi/Kontras) + `LogReg (C=10, w_kamus=0.2)` *(Terpilih)*** | **87.48%** | **87.50%** | **Macro-F1 82.07% / Acc 82.14%** |
+| Baseline (`TF-IDF 1–2 gram + LogisticRegression`) | 0.7909 | 0.7911 | — |
+| **`FeatureUnion` (`TF-IDF` + 4 Fitur Kamus Negasi/Kontras) + `LogReg (C=10, w_kamus=0.2)` *(Terpilih)*** | **0.8748** | **0.8750** | **Macro-F1 0.8207 / Acc 0.8214** |
 
-- **Validasi Silang Penuh (`5-Fold CV` pada 700 data):** Rata-rata Macro-F1 **`87.56%`** (`89.29%`, `88.57%`, `82.83%`, `88.57%`, `88.56%`).
+- **Validasi Silang Penuh (`5-Fold CV` pada 700 data):** Rata-rata Macro-F1 **`0.8756`** (`0.8929`, `0.8857`, `0.8283`, `0.8857`, `0.8856`).
 - **Alasan Pemilihan & Ekspor:** Penambahan 4 fitur kamus domain bakery (`app/services/sentiment_features.py`: sinyal positif/negatif, polaritas akhir, dan skor pasca-kontras) menaikkan Macro-F1 sebesar **`+8.39` poin** dibanding baseline. Model final dilatih ulang (*refit*) pada 700 data lalu diekspor ke `app/models/sentiment_vectorizer.pkl` dan `app/models/sentiment_classifier.pkl`.
 - **Keterbatasan:** Sebagian besar data berstatus kurasi sintetis + adaptasi ulasan produk makanan & Google Maps DimoDali; kalimat dengan pujian implisit tanpa kata sifat eksplisit atau negasi ganda kompleks masih dapat menghasilkan prediksi konservatif.
