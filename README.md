@@ -109,10 +109,6 @@ dimodali-ai-services/
 │   ├── menu_catalog.json            # Kamus data menu tervalidasi UMKM (v1.2, 43 produk)
 │   ├── intent_dataset.csv           # Dataset latih 5 kelas intent seimbang (450 baris)
 │   └── sentiment_dataset.csv        # Dataset ulasan biner positif/negatif seimbang (700 baris)
-├── docs/
-│   └── images/
-│       ├── cm_intent_test.png       # Confusion matrix data uji model 5 intent (n=25)
-│       └── cm_sentiment_holdout.png # Confusion matrix hold-out test model sentimen (n=140)
 ├── scripts/
 │   ├── build_vector_store.py        # Skrip indexing 47 dokumen katalog & aturan ke ChromaDB
 │   ├── train_intent_model.ipynb     # Notebook training, tuning, & evaluasi 6 model intent
@@ -211,9 +207,15 @@ Dievaluasi melalui `scripts/train_intent_model.ipynb` pada **450 baris** `data/i
 - **Alasan Pemilihan (`SVC + FeatureUnion (Tuned)`):** Unggul pada `5-Fold CV F1` (`0.8475` vs MNB `0.8198`), tidak *overconfident* pada pertanyaan luar domain (`0` salah lolos pada 10 uji OOS dibanding MNB yang meloloskan `1` salah), dan **10/10** benar + lolos pada uji chat pendek & slang WA.
 - **Evaluasi Test Set (`X_test`, 25 sampel):** Accuracy **`0.9200`**, Macro F1 **`0.9192`** (`0` kesalahan yang lolos ambang confidence `>= 0.60`).
 
-![Confusion Matrix Data Test — Model 5 Intent SVC + FeatureUnion](docs/images/cm_intent_test.png)
+| Asli \ Prediksi (`n=25`) | `aturan_pemesanan` | `keluhan` | `out_of_scope` | `rekomendasi_paket` | `tanya_produk` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`aturan_pemesanan`** | **5** | 0 | 0 | 0 | 0 |
+| **`keluhan`** | 0 | **5** | 0 | 0 | 0 |
+| **`out_of_scope`** | 1 | 0 | **4** | 0 | 0 |
+| **`rekomendasi_paket`** | 0 | 0 | 0 | **5** | 0 |
+| **`tanya_produk`** | 0 | 0 | 0 | 1 | **4** |
 
-*Pola kesalahan pada 25 data uji (`23/25` tepat): kelas `aturan_pemesanan`, `keluhan`, dan `rekomendasi_paket` terklasifikasi sempurna (`5/5`), sedangkan 2 prediksi meleset (`1` `out_of_scope -> aturan_pemesanan` dan `1` `tanya_produk -> rekomendasi_paket`) sama-sama berada di bawah ambang `0.60` sehingga aman tertahan mekanisme fallback.*
+*Pola kesalahan (`23/25` tepat): kelas `aturan_pemesanan`, `keluhan`, dan `rekomendasi_paket` terklasifikasi sempurna (`5/5`), sedangkan 2 prediksi meleset sama-sama berada di bawah ambang `0.60` sehingga aman tertahan mekanisme fallback.*
 
 ### Uji Guardrails Out-of-Scope (OOD) — 10 Pertanyaan Luar Konteks
 
@@ -242,9 +244,12 @@ Dievaluasi melalui `scripts/train_sentiment_model.ipynb` pada **700 baris** `dat
 | **`FeatureUnion` (`TF-IDF` + 4 Fitur Kamus Negasi/Kontras) + `LogReg (C=10, w_kamus=0.2)` *(Terpilih)*** | **0.8748** | **0.8750** | **Macro-F1 0.8207 / Acc 0.8214** |
 | Eksperimen Pembanding: Fine-tuned `IndoBERT-Lite` *(Tidak di-deploy)* | — | — | Macro-F1 0.9285 / Acc 0.9286 |
 
-![Confusion Matrix Hold-out Test — Model Sentimen LogReg + 4 Fitur Kamus](docs/images/cm_sentiment_holdout.png)
+| Asli \ Prediksi (`n=140`) | `negatif` | `positif` | Recall Kelas |
+| :--- | :---: | :---: | :---: |
+| **`negatif` (`70`)** | **62** | 8 | `0.8857` |
+| **`positif` (`70`)** | 17 | **53** | `0.7571` |
 
-*Pola kesalahan pada 140 data hold-out (`115/140` tepat): model mengenali ulasan `negatif` dengan recall `0.8857` (`62/70`) dan ulasan `positif` dengan recall `0.7571` (`53/70`). Jumlah positif yang terprediksi negatif (`17`) lebih besar dibanding negatif yang terprediksi positif (`8`), mencerminkan kecenderungan konservatif terhadap pujian implisit tanpa kata sifat eksplisit.*
+*Pola kesalahan (`115/140` tepat): jumlah ulasan positif yang terprediksi negatif (`17`) lebih besar dibanding negatif yang terprediksi positif (`8`), mencerminkan kecenderungan konservatif terhadap pujian implisit tanpa kata sifat eksplisit.*
 
 - **Validasi Silang Penuh (`5-Fold CV` pada 700 data):** Rata-rata Macro-F1 **`0.8756`** (`0.8929`, `0.8857`, `0.8283`, `0.8857`, `0.8856`).
 - **Alasan Pemilihan & Ekspor:** Penambahan 4 fitur kamus domain bakery (`app/services/sentiment_features.py`: sinyal positif/negatif, polaritas akhir, dan skor pasca-kontras) menaikkan Macro-F1 sebesar **`+0.0839`** (dari `0.7909` menjadi `0.8748`) dibanding baseline. Model final dilatih ulang (*refit*) pada 700 data lalu diekspor ke `app/models/sentiment_vectorizer.pkl` dan `app/models/sentiment_classifier.pkl`.
