@@ -1,5 +1,9 @@
 # 🥐 Toko Roti DimoDali — Next-Gen AI Microservice (`dimodali-ai-services`)
 
+**Tim Capstone A26-CS039 · Program Asah 2026 led by Dicoding supported by GoTo**  
+**Next-Gen AI Engineer:** Gahyaka Ararya Fairuz Rakha Febrila Putra *(PM / Lead)* & Muhammad Faqih Fiddin  
+**Swagger UI Live:** [dimodali-ai-services.onrender.com/docs](https://dimodali-ai-services.onrender.com/docs) · **Repositori Utama Tim:** [Gahyaka/dimodali-smart-bakery](https://github.com/Gahyaka/dimodali-smart-bakery)
+
 > **Microservice REST API** mandiri berbasis **FastAPI** untuk mendukung sistem rekomendasi menu, klasifikasi intent obrolan, analisis sentimen ulasan pelanggan, dan arsitektur *Retrieval-Augmented Generation* (RAG) pada aplikasi web katalog interaktif Toko Roti DimoDali.
 
 ---
@@ -15,8 +19,40 @@ Microservice AI ini menyelesaikan tiga kebutuhan utama:
 
 ---
 
-## 🏗️ Arsitektur & Teknologi Utama
-Repositori ini dikembangkan menggunakan arsitektur *decoupled* yang terisolasi dari *backend* utama (Express.js) guna memisahkan logika komputasi AI secara efisien:
+## 🏗️ Arsitektur Sistem & Alur Pipeline AI
+
+Repositori ini dikembangkan menggunakan arsitektur *decoupled* yang terisolasi dari *backend* utama (Express.js) guna memisahkan logika komputasi AI, menjaga keamanan API key, serta memastikan aplikasi web tetap berjalan normal (*graceful degradation*) jika layanan AI mengalami gangguan.
+
+```mermaid
+flowchart TB
+    subgraph ClientLayer["Aplikasi Web (Tim Full-Stack)"]
+        FE["Frontend React + Vite\n(Vercel)"]
+        BE["Backend Express 5 + Zod\n(Railway)"]
+        FE -- "REST /api/v1/chat\n& /api/v1/reviews" --> BE
+    end
+
+    subgraph AIService["AI Microservice — FastAPI + Uvicorn (Render)"]
+        AUTH["Middleware Keamanan\nX-Internal-API-Key + Pydantic v2"]
+        BE -- "Axios (timeout 30s)" --> AUTH
+
+        AUTH --> E1["POST /api/v1/chat"]
+        AUTH --> E2["POST /api/v1/intent/classify"]
+        AUTH --> E3["POST /api/v1/sentiment/classify"]
+
+        E1 --> REG["1. Pre-filter Regex 0-Token\n(Sapaan, Terima Kasih, Ambigu)"]
+        REG -- "Sapaan / Ambigu" --> R0["Respons Statis / Klarifikasi\n(0 Token LLM)"]
+        REG -- "Pesan Substantif" --> INT["2. Klasifikasi 5 Intent\nTF-IDF Word+Char + Calibrated LinearSVC"]
+        E2 --> INT
+
+        INT -- "Conf < 0.60\n(Tanpa Recovery)" --> FB["Fallback Klarifikasi Aman"]
+        INT -- "tanya_produk /\nrekomendasi_paket" --> RAG["3. Pipeline RAG\nChromaDB (47 dok menu_catalog.json)\n+ Gemini 3.5 Flash-Lite"]
+        INT -- "aturan_pemesanan" --> FAQ["Static FAQ Terverifikasi\n(0 Token LLM)"]
+        INT -- "keluhan /\nout_of_scope" --> WA["Guardrail + Action wa_redirect\nke WhatsApp Admin"]
+
+        E3 --> SEN["Preprocessing Slang +\nTF-IDF 1–2 gram & 4 Fitur Kamus\n+ LogisticRegression (Positif / Negatif)"]
+    end
+```
+
 * **Framework API:** `FastAPI` + `Uvicorn` (Asynchronous ASGI Server).
 * **Validasi Skema:** `Pydantic v2` dengan penanganan error terstandar ala **RFC 7807**.
 * **Generative AI & LLM:** Google Gen AI SDK (`google-genai`) menggunakan model **`gemini-3.5-flash-lite`** (fallback **`gemini-2.5-flash-lite`**) dan embedding **`gemini-embedding-001`**.
@@ -73,12 +109,18 @@ dimodali-ai-services/
 │   ├── menu_catalog.json            # Kamus data menu tervalidasi UMKM (v1.2, 43 produk)
 │   ├── intent_dataset.csv           # Dataset latih 5 kelas intent seimbang (450 baris)
 │   └── sentiment_dataset.csv        # Dataset ulasan biner positif/negatif seimbang (700 baris)
+├── docs/
+│   └── images/
+│       ├── cm_intent_test.png       # Confusion matrix data uji model 5 intent (n=25)
+│       └── cm_sentiment_holdout.png # Confusion matrix hold-out test model sentimen (n=140)
 ├── scripts/
 │   ├── build_vector_store.py        # Skrip indexing 47 dokumen katalog & aturan ke ChromaDB
 │   ├── train_intent_model.ipynb     # Notebook training, tuning, & evaluasi 6 model intent
 │   └── train_sentiment_model.ipynb  # Notebook training, tuning, & evaluasi model sentimen
 ├── .env.example
 ├── .gitignore
+├── .python-version
+├── render.yaml
 ├── requirements.txt
 └── README.md
 
@@ -145,7 +187,15 @@ Buka peramban dan kunjungi: [http://localhost:8000/docs](http://localhost:8000/d
 
 ---
 
-## 📊 Evaluasi Model & Eksperimen *(Wajib Main Quest)*
+## 📊 Evaluasi Model & Eksperimen
+
+Repositori ini mengembangkan dan mengevaluasi **dua model klasifikasi teks lokal** yang melayani dua fitur berbeda pada aplikasi web Toko Roti DimoDali:
+1. **Model 1 — Klasifikasi 5 Intent (`Main Quest`):** Menentukan rute percakapan chatbot (`/api/v1/chat` & `/api/v1/intent/classify`) agar pertanyaan produk masuk ke RAG, aturan masuk ke FAQ statis, serta keluhan atau topik asing dialihkan dengan aman.
+2. **Model 2 — Analisis Sentimen Ulasan Pelanggan (`Side Quest`):** Mengklasifikasikan ulasan baru pada bagian testimoni web (`/api/v1/sentiment/classify`) ke dalam kelas `positif` atau `negatif`.
+
+Seluruh metrik evaluasi dilaporkan secara seragam dalam format **desimal 4 angka**.
+
+### 1. Model Klasifikasi 5 Intent *(Wajib Main Quest)*
 
 Dievaluasi melalui `scripts/train_intent_model.ipynb` pada **450 baris** `data/intent_dataset.csv` (seimbang 90 baris/kelas: 80 `train`, 5 `val`, 5 `test`; `scikit-learn==1.6.1`, `joblib==1.4.2`):
 
@@ -160,6 +210,10 @@ Dievaluasi melalui `scripts/train_intent_model.ipynb` pada **450 baris** `data/i
 
 - **Alasan Pemilihan (`SVC + FeatureUnion (Tuned)`):** Unggul pada `5-Fold CV F1` (`0.8475` vs MNB `0.8198`), tidak *overconfident* pada pertanyaan luar domain (`0` salah lolos pada 10 uji OOS dibanding MNB yang meloloskan `1` salah), dan **10/10** benar + lolos pada uji chat pendek & slang WA.
 - **Evaluasi Test Set (`X_test`, 25 sampel):** Accuracy **`0.9200`**, Macro F1 **`0.9192`** (`0` kesalahan yang lolos ambang confidence `>= 0.60`).
+
+![Confusion Matrix Data Test — Model 5 Intent SVC + FeatureUnion](docs/images/cm_intent_test.png)
+
+*Pola kesalahan pada 25 data uji (`23/25` tepat): kelas `aturan_pemesanan`, `keluhan`, dan `rekomendasi_paket` terklasifikasi sempurna (`5/5`), sedangkan 2 prediksi meleset (`1` `out_of_scope -> aturan_pemesanan` dan `1` `tanya_produk -> rekomendasi_paket`) sama-sama berada di bawah ambang `0.60` sehingga aman tertahan mekanisme fallback.*
 
 ### Uji Guardrails Out-of-Scope (OOD) — 10 Pertanyaan Luar Konteks
 
@@ -178,7 +232,7 @@ Diambil langsung dari `scripts/train_intent_model.ipynb` (ambang `confidence >= 
 | 9 | `skor bola brp?` | `out_of_scope` | `0.7248` | Ditolak Sopan (`out_of_scope`) |
 | 10 | `bantu reset akun dong` | `out_of_scope` | `0.8854` | Ditolak Sopan (`out_of_scope`) |
 
-### Model Tambahan: Analisis Sentimen Ulasan Pelanggan *(Side Quest)*
+### 2. Model Analisis Sentimen Ulasan Pelanggan *(Side Quest)*
 
 Dievaluasi melalui `scripts/train_sentiment_model.ipynb` pada **700 baris** `data/sentiment_dataset.csv` (seimbang `350` positif / `350` negatif, `0` duplikat, split terstratifikasi 80:20 menjadi `560` dev dan `140` test; `scikit-learn==1.6.1`, `joblib==1.4.2`):
 
@@ -188,7 +242,11 @@ Dievaluasi melalui `scripts/train_sentiment_model.ipynb` pada **700 baris** `dat
 | **`FeatureUnion` (`TF-IDF` + 4 Fitur Kamus Negasi/Kontras) + `LogReg (C=10, w_kamus=0.2)` *(Terpilih)*** | **0.8748** | **0.8750** | **Macro-F1 0.8207 / Acc 0.8214** |
 | Eksperimen Pembanding: Fine-tuned `IndoBERT-Lite` *(Tidak di-deploy)* | — | — | Macro-F1 0.9285 / Acc 0.9286 |
 
+![Confusion Matrix Hold-out Test — Model Sentimen LogReg + 4 Fitur Kamus](docs/images/cm_sentiment_holdout.png)
+
+*Pola kesalahan pada 140 data hold-out (`115/140` tepat): model mengenali ulasan `negatif` dengan recall `0.8857` (`62/70`) dan ulasan `positif` dengan recall `0.7571` (`53/70`). Jumlah positif yang terprediksi negatif (`17`) lebih besar dibanding negatif yang terprediksi positif (`8`), mencerminkan kecenderungan konservatif terhadap pujian implisit tanpa kata sifat eksplisit.*
+
 - **Validasi Silang Penuh (`5-Fold CV` pada 700 data):** Rata-rata Macro-F1 **`0.8756`** (`0.8929`, `0.8857`, `0.8283`, `0.8857`, `0.8856`).
 - **Alasan Pemilihan & Ekspor:** Penambahan 4 fitur kamus domain bakery (`app/services/sentiment_features.py`: sinyal positif/negatif, polaritas akhir, dan skor pasca-kontras) menaikkan Macro-F1 sebesar **`+0.0839`** (dari `0.7909` menjadi `0.8748`) dibanding baseline. Model final dilatih ulang (*refit*) pada 700 data lalu diekspor ke `app/models/sentiment_vectorizer.pkl` dan `app/models/sentiment_classifier.pkl`.
-- **Eksperimen Pembanding (`IndoBERT-Lite`):** Mengikuti masukan sesi mentoring Advisor, tim juga menguji *fine-tuning* model pralatih `IndoBERT-Lite` yang meraih **Macro-F1 `0.9285`** dan **Akurasi `0.9286`** pada `140` data *hold-out test*. Namun, ukuran artefak (`~45.25 MB`) dan kebutuhan RAM saat proses/inferensi (`~1.8 GB`) melampaui batas kapasitas **Render Free Tier (`512 MB` RAM)**. Oleh karena itu, layanan produksi tetap menggunakan **`LogisticRegression + FeatureUnion`** yang ringan dan stabil di *free-tier*, sementara `IndoBERT-Lite` dicatat sebagai pembanding eksperimen apabila infrastruktur server ditingkatkan.
+- **Eksperimen Pembanding (`IndoBERT-Lite`):** Mengikuti masukan sesi mentoring Advisor, tim juga menguji *fine-tuning* model pralatih `IndoBERT-Lite` yang meraih **Macro-F1 `0.9285`** dan **Akurasi `0.9286`** pada `140` data *hold-out test*. Namun, ukuran artefak (`~45.25 MB`) dan kebutuhan RAM saat proses/inferensi (`~1.8 GB`) melampaui batas kapasitas **Render Free Tier (`512 MB` RAM)**. Oleh karena itu, layanan produksi tetap menggunakan **`LogisticRegression + FeatureUnion`** yang ringan dan stabil di *free-tier*, sementara `IndoBERT-Lite` (termasuk opsi **kuantisasi/kompresi model** untuk memperkecil memori) dicatat sebagai arah pengembangan apabila infrastruktur server ditingkatkan.
 - **Keterbatasan:** Sebagian besar data berstatus kurasi sintetis dan adaptasi ulasan produk makanan (`PRDECT-ID` + referensi pola Google Maps); kalimat dengan pujian implisit tanpa kata sifat eksplisit atau negasi ganda kompleks masih dapat menghasilkan prediksi konservatif. Selain itu, set *hold-out test* digunakan lintas beberapa iterasi pengembangan sehingga evaluasi independen pada ulasan nyata pelanggan DimoDali tetap diperlukan.
