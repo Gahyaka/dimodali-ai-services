@@ -252,7 +252,7 @@ class RAGService:
         sources: List[Dict[str, Any]] = []
         for _, (doc, meta) in collected.items():
             context_blocks.append(doc)
-            if meta:
+            if meta and meta.get("doc_type") == "product":
                 sources.append(self._clean_source(meta))
 
         context_text = "\n\n---\n\n".join(context_blocks)

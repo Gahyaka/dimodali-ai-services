@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import List
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -10,7 +11,7 @@ class Settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     APP_ENV: str = "development"
 
-    INTERNAL_API_KEY: str = "dmd_secret_ai_key_2026_xyz123"
+    INTERNAL_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_FALLBACK_MODEL: str = "gemini-2.5-flash-lite"
@@ -35,6 +36,14 @@ class Settings(BaseSettings):
     ALLOWED_ORIGINS: str = "http://localhost:3000,http://localhost:5000,http://localhost:5173"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    @model_validator(mode="after")
+    def validate_production_secrets(self) -> "Settings":
+        if self.APP_ENV.strip().lower() == "production" and not self.INTERNAL_API_KEY.strip():
+            raise ValueError(
+                "INTERNAL_API_KEY wajib diset melalui environment variable saat APP_ENV=production."
+            )
+        return self
 
     @property
     def cors_origins(self) -> List[str]:
